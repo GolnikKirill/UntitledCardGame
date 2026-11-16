@@ -13,6 +13,8 @@ func _ready():
 		options_button.pressed.connect(_on_options_pressed)
 	if quit_button:
 		quit_button.pressed.connect(_on_quit_pressed)
+	if DataManager:
+		DataManager.init_starting_cards()
 
 func _on_start_pressed():
 	print("Нажата кнопка Start")
@@ -20,7 +22,7 @@ func _on_start_pressed():
 
 func _on_options_pressed():
 	print("Нажата кнопка Options")
-	get_tree().change_scene_to_file("res://options.tscn")
+	get_tree().change_scene_to_file("res://options.tscn")	
 
 func _on_quit_pressed():
 	print("Нажата кнопка Quit")

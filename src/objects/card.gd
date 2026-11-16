@@ -39,20 +39,30 @@ func _update_graphics()->void:
 func _ready() -> void:
 	_update_graphics()
 	
-	max_y=size.y/2
+	# Задаем размер, чтобы GridContainer и HBoxContainer могли их расставить
+	custom_minimum_size = Vector2(100, 150)
+	size = Vector2(100, 150)
+	
+	# ВАЖНО: Принудительно показываем карту (она по умолчанию скрыта)
+	show() 
+	
+	max_y = size.y / 2
 	if not Engine.is_editor_hint():
-		start_y=global_position.y
+		start_y = global_position.y
 
 
 func _gui_input(event: InputEvent) -> void:
+	# Если мы в инвентаре — не реагируем на клики (чтобы работал Drag & Drop)
+	var current_scene = get_tree().current_scene
+	if current_scene and current_scene.name == "inventory":
+		return
+		
 	if Engine.is_editor_hint():
 		return
+		
+	# В битве — при клике левой кнопкой мыши выбираем карту
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		CardGlobalTools.card_picked.emit(self)
-
-func _process(_delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
 
 # Измените методы внутри скрипта Card:
 
@@ -77,3 +87,60 @@ func move_card_down():
 	card_tween.tween_property(self, "position:y", start_y, 0.5)\
 	.set_trans(Tween.TRANS_CUBIC)\
 	.set_ease(Tween.EASE_OUT)
+
+# --- ЛОГИКА ПЕРЕТАСКИВАНИЯ (DRAG AND DROP) ---
+
+func _get_drag_data(_at_position: Vector2) -> Variant:
+	# --- НОВОЕ: Свайп разрешен ТОЛЬКО в инвентаре ---
+	var current_scene = get_tree().current_scene
+	if current_scene and current_scene.name != "inventory":
+		return null
+	# ------------------------------------------------
+	
+	# Создаем визуальный образ карты, который будет лететь за мышкой
+	var drag_preview = TextureRect.new()
+	drag_preview.texture = $CardRect.texture
+	drag_preview.custom_minimum_size = size
+	drag_preview.size = size
+	drag_preview.modulate = Color(1, 1, 1, 0.8) 
+	set_drag_preview(drag_preview)
+	
+	# Возвращаем саму карту, чтобы знать, что тащим
+	return self
+
+# --- ПРИЕМ КАРТ ДРУГ НА ДРУГА (СВАП) ---
+
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	# Разрешаем дроп, только если тащат другую карту (и мы в инвентаре)
+	var current_scene = get_tree().current_scene
+	if current_scene and current_scene.name != "inventory":
+		return false
+		
+	if data is Card and data != self:
+		return true
+	return false
+
+func _drop_data(_at_position: Vector2, data: Variant) -> void:
+	var incoming_card = data as Card
+	
+	# Если карты из разных зон (одна в колоде, другая в коллекции)
+	if get_meta("is_in_deck") != incoming_card.get_meta("is_in_deck"):
+		var my_parent = get_parent()
+		var incoming_parent = incoming_card.get_parent()
+		
+		# Меняем местами визуально
+		my_parent.remove_child(self)
+		incoming_parent.remove_child(incoming_card)
+		
+		my_parent.add_child(incoming_card)
+		incoming_parent.add_child(self)
+		
+		# Меняем метки
+		var my_was_in_deck = get_meta("is_in_deck")
+		set_meta("is_in_deck", incoming_card.get_meta("is_in_deck"))
+		incoming_card.set_meta("is_in_deck", my_was_in_deck)
+		
+		# Просим инвентарь сохранить новые данные
+		var inventory = get_tree().current_scene
+		if inventory.has_method("update_data_from_ui"):
+			inventory.update_data_from_ui()

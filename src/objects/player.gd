@@ -55,3 +55,12 @@ func take_damage(enemy_attack:Attack,player_attack:Attack):
 
 func death():
 	pass
+
+func heal(amount: int):
+	health += amount
+	# Ограничиваем здоровье максимальным значением
+	if health > max_health:
+		health = max_health
+		
+	print("Игрок вылечен на ", amount, "! Здоровье: ", health)
+	_update_health_ui()

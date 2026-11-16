@@ -71,24 +71,12 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 value = 100.0
 
-[node name="LangRow" type="HBoxContainer" parent="VBoxContainer"]
+[node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_constants/separation = 30
-
-[node name="LangLabel" type="Label" parent="VBoxContainer/LangRow"]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Language"
-
-[node name="LangOption" type="OptionButton" parent="VBoxContainer/LangRow"]
-custom_minimum_size = Vector2(170, 40)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-item_count = 2
-popup/item_0/text = "Русский"
-popup/item_0/id = 1
-popup/item_0/separator = true
-popup/item_1/text = "English"
-popup/item_1/id = 2
-popup/item_1/separator = true
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 70.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 30
+text = "←"

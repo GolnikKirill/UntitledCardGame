@@ -12,12 +12,24 @@ var card_width: float
 
 func _ready() -> void:
 	CardGlobalTools.card_is_used.connect(_on_card_used)
-	# ИСПРАВЛЕНИЕ: Инстанцируем сцену, чтобы узнать реальный размер карты
+	
 	var template_card = card_scene.instantiate()
 	card_width = template_card.size.x
-	template_card.queue_free() # Удаляем шаблон, он больше не нужен
+	template_card.queue_free()
 	
-	deck = create_array_of_random_cards(7)
+	deck.clear()
+	
+	
+	# Загружаем карты из DataManager для боя
+	print("Загружаем колоду для битвы. Карт: ", DataManager.active_deck_data.size())
+	for data in DataManager.active_deck_data:
+		var new_card = card_scene.instantiate()
+		new_card.element = data["element"]
+		new_card.power = data["power"]
+		add_child(new_card)
+		new_card.hide()
+		deck.append(new_card)
+
 	move_random_cards_from_deck()
 
 func update_hand_ui():
@@ -95,10 +107,10 @@ func _on_card_used(_card: Card):
 	
 	if not _card in discard_pile:
 		_card.hide()
-		_card.position.y=get_viewport_rect().size.y+100
+		_card.position.y = get_viewport_rect().size.y + 100
 		discard_pile.append(_card)
 		move_random_cards_from_deck()
-
+		
 func check_deck():
 	if deck.size() == 0:
 		if discard_pile.size() == 0:
@@ -107,3 +119,17 @@ func check_deck():
 		deck = discard_pile.duplicate()
 		discard_pile.clear()
 		deck.shuffle()
+		
+		# Эта функция перезаписывает DataManager текущими картами из колоды
+func sync_with_data_manager():
+	DataManager.active_deck_data.clear()
+	
+	# Берем все карты, которые сейчас есть в игре (и в руке, и в колоде)
+	var all_current_cards = hand + deck
+	
+	for card in all_current_cards:
+		DataManager.active_deck_data.append({
+			"element": card.element,
+			"power": card.power
+		})
+	print("DataManager синхронизирован. Карт в колоде: ", DataManager.active_deck_data.size())

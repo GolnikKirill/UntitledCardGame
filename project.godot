@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="UntitledCardGame"
-run/main_scene="uid://bbxjvlgbg0jdr"
+run/main_scene="uid://qonw4p1wahyy"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GlobalTools="*res://src/global_scripts/global_tools.gd"
 CardGlobalTools="*res://src/global_scripts/card_global_tools.gd"
 EnemyGlobalTools="*res://src/global_scripts/enemy_global_tools.gd"
+DataManager="*res://src/global_scripts/data_manager.gd"
 
 [display]
 

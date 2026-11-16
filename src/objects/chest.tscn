@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://bc0ix3qjx4twr"]
+[gd_scene load_steps=2 format=3 uid="uid://bc0ix3qjx4twr"]
+
+[ext_resource type="Script" uid="uid://buyxqkkx7e7gy" path="res://src/objects/chest.gd" id="1_l5g5n"]
 
 [node name="Chest" type="Control"]
 layout_mode = 3
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_l5g5n")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -17,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.303824, 0.45267, 0.403755, 1)
 
-[node name="ChestButton" type="Button" parent="."]
+[node name="OpenButton" type="Button" parent="."]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -25,10 +28,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 50

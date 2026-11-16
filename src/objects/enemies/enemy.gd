@@ -79,11 +79,24 @@ func _total_damage(enemy_attack:Attack,player_attack:Attack)->int:
 	
 	return total_damage
 
-func take_damage(enemy_attack:Attack,player_attack:Attack):
-	var damage:int=_total_damage(enemy_attack,player_attack)
-	health-=damage
-	print("The enemy took damage:", damage)
-	if damage!=0:
+func take_damage(enemy_attack: Attack, player_attack: Attack):
+	# --- НОВОЕ: Проверка на дебафф (карта Смерти) ---
+	if player_attack.is_debuff:
+		print("Враг ослаблен картой Смерти! Атака снижена.")
+		# Визуальный эффект: враг на секунду становится фиолетовым
+		if damage_tween and damage_tween.is_running():
+			damage_tween.kill()
+		damage_tween = create_tween()
+		enemy_rect.modulate = Color(1.0, 0.3, 1.0, 1.0) # Фиолетовый
+		damage_tween.tween_property(enemy_rect, "modulate", Color.WHITE, 0.5)
+		return # Выходим, урон по здоровью не проходит
+	# ------------------------------------------------
+	
+	# Старый код (если это не дебафф)
+	var damage: int = _total_damage(enemy_attack, player_attack)
+	health -= damage
+	print("The enemy took damage: ", damage)
+	if damage != 0:
 		play_damage_flash()
 		update_enemy_health()
 
@@ -129,6 +142,7 @@ func zoom_in():
 	scale_tween.tween_property(self,"scale",Vector2(1.2,1.2),0.5)\
 	.set_trans(Tween.TRANS_CUBIC)\
 	.set_ease(Tween.EASE_OUT)
+	
 func zoom_out():
 	if scale_tween and scale_tween.is_running():
 		scale_tween.kill()
