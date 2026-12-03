@@ -1,17 +1,33 @@
-[gd_scene load_steps=2 format=3 uid="uid://bp6lycurly4g5"]
+[gd_scene load_steps=6 format=3 uid="uid://dog6ctqsew546"]
 
-[ext_resource type="Script" uid="uid://cnsgc7vcgicwi" path="res://src/objects/defeat.gd" id="1_bp8ta"]
+[ext_resource type="Texture2D" uid="uid://v3dox208geub" path="res://src/sprites/UI/items/BACK_TO_MENU_ICON.png" id="2_ylk57"]
+[ext_resource type="Texture2D" uid="uid://dnok8mr7euotc" path="res://src/sprites/UI/items/LOSS TITILE.png" id="3_8axs6"]
+[ext_resource type="Texture2D" uid="uid://bafcyl3hbtnmj" path="res://src/sprites/UI/items/RESTART TITILE.png" id="4_v7mgc"]
+[ext_resource type="Texture2D" uid="uid://cj0mjnn2xo23j" path="res://src/sprites/UI/items/SETTINGS_ICON.png" id="5_k0xhy"]
+
+[sub_resource type="GDScript" id="GDScript_bn41o"]
+script/source = "extends Control
+
+func _ready():
+	$VBoxContainer/NextButton.pressed.connect(_on_menu_pressed)
+	$VBoxContainer/MenuButton.pressed.connect(_on_menu_pressed)
+
+func _on_menu_pressed():
+	get_tree().change_scene_to_file(\"res://src/objects/main_menu.tscn\")
+"
 
 [node name="defeat" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_bp8ta")
+script = SubResource("GDScript_bn41o")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,3 +60,19 @@ text = "LOSE"
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "MAP"
+
+[node name="BackToMenuIcon" type="Sprite2D" parent="."]
+position = Vector2(180, 320)
+texture = ExtResource("2_ylk57")
+
+[node name="LossTitile" type="Sprite2D" parent="."]
+position = Vector2(180, 320)
+texture = ExtResource("3_8axs6")
+
+[node name="RestartTitile" type="Sprite2D" parent="."]
+position = Vector2(180, 320)
+texture = ExtResource("4_v7mgc")
+
+[node name="SettingsIcon" type="Sprite2D" parent="."]
+position = Vector2(180, 320)
+texture = ExtResource("5_k0xhy")

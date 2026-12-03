@@ -1,24 +1,66 @@
-[gd_scene load_steps=2 format=3 uid="uid://crt0q6rr7vonv"]
+[gd_scene load_steps=9 format=3 uid="uid://crt0q6rr7vonv"]
 
 [ext_resource type="Script" uid="uid://cf25ia82ecmaf" path="res://options.gd" id="1_5v8ap"]
+[ext_resource type="Shader" uid="uid://8xejlfp71f01" path="res://shaders/options.gdshader" id="2_07a1d"]
+[ext_resource type="Texture2D" uid="uid://dt3o4umnhhae6" path="res://src/sprites/UI/cage_main_menu.png" id="2_ao2gm"]
+[ext_resource type="Shader" uid="uid://cmfbpnabxa4tq" path="res://src/objects/blur.gdshader" id="2_p8250"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="2_se8ut"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kls10"]
+shader = ExtResource("2_p8250")
+shader_parameter/blur_amount = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07a1d"]
+bg_color = Color(0, 0, 0, 0.935)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+corner_radius_bottom_left = 35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8250"]
+shader = ExtResource("2_07a1d")
+shader_parameter/blur_amount = 3.513
 
 [node name="Options" type="Control"]
+custom_minimum_size = Vector2(300, 600)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_5v8ap")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_kls10")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.20871, 0.20871, 0.20871, 1)
+color = Color(0, 0, 0, 0.5)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_07a1d")
+
+[node name="CageMainMenu" type="Sprite2D" parent="Panel"]
+texture_filter = 2
+material = SubResource("ShaderMaterial_p8250")
+position = Vector2(168, 186)
+texture = ExtResource("2_ao2gm")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -27,32 +69,28 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.5
-offset_top = -153.5
-offset_right = 150.5
-offset_bottom = 153.5
+offset_left = -138.5
+offset_top = -60.0
+offset_right = 138.5
+offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 40
-
-[node name="Title" type="Label" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "OPTIONS"
-horizontal_alignment = 1
 
 [node name="MusicRow" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 30
 
 [node name="MusicLabel" type="Label" parent="VBoxContainer/MusicRow"]
+texture_filter = 1
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Music"
+theme_override_fonts/font = ExtResource("2_se8ut")
+theme_override_font_sizes/font_size = 30
+text = "Музыка"
 
 [node name="MusicSlider" type="HSlider" parent="VBoxContainer/MusicRow"]
-custom_minimum_size = Vector2(200, 40)
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 value = 100.0
 
@@ -61,22 +99,47 @@ layout_mode = 2
 theme_override_constants/separation = 30
 
 [node name="SoundLabel" type="Label" parent="VBoxContainer/SoundRow"]
+texture_filter = 1
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Sounds"
+theme_override_fonts/font = ExtResource("2_se8ut")
+theme_override_font_sizes/font_size = 30
+text = "Звуки    "
 
 [node name="SoundSlider" type="HSlider" parent="VBoxContainer/SoundRow"]
-custom_minimum_size = Vector2(200, 40)
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 value = 100.0
 
 [node name="BackButton" type="Button" parent="."]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-offset_left = 20.0
-offset_top = 30.0
-offset_right = 70.0
-offset_bottom = 80.0
+offset_left = 50.0
+offset_top = 40.0
+offset_right = 100.0
+offset_bottom = 90.0
 theme_override_font_sizes/font_size = 30
 text = "←"
+
+[node name="Title" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 2
+offset_left = -20.0
+offset_top = 120.0
+offset_right = 280.0
+offset_bottom = 169.0
+theme_override_fonts/font = ExtResource("2_se8ut")
+theme_override_font_sizes/font_size = 48
+text = "Настройки"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2

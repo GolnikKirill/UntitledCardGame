@@ -1,13 +1,51 @@
-[gd_scene load_steps=3 format=3 uid="uid://c7m7qj8ed2rrj"]
+[gd_scene load_steps=6 format=3 uid="uid://c7m7qj8ed2rrj"]
 
 [ext_resource type="Script" uid="uid://dxr87e6syln2" path="res://src/objects/battle.gd" id="1_h57ps"]
+[ext_resource type="Texture2D" uid="uid://bpfxftij42ix3" path="res://src/sprites/UI/CAVE_SIMPLE.png" id="2_h57ps"]
 [ext_resource type="PackedScene" uid="uid://c2lecurou7t8d" path="res://src/objects/player.tscn" id="3_l7xc3"]
+[ext_resource type="Script" uid="uid://cfxrq7xyw3nfo" path="res://src/objects/battle/camera_2d.gd" id="4_l7xc3"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="5_2sara"]
 
 [node name="Battle" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_h57ps")
 
+[node name="PopupLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -23.0
+offset_right = 386.0
+offset_bottom = 659.0
+color = Color(0.121569, 0.137255, 0.180392, 1)
+
+[node name="CaveSimple" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(180, 320)
+texture = ExtResource("2_h57ps")
+
 [node name="Player" parent="." instance=ExtResource("3_l7xc3")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("4_l7xc3")
+
+[node name="MenuButton" type="MenuButton" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("5_2sara")
+theme_override_font_sizes/font_size = 40
+text = "Меню"
+item_count = 1
+popup/item_0/text = "Выйти из боя"
+popup/item_0/id = 0

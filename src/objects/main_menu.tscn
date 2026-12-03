@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://qonw4p1wahyy"]
+[gd_scene load_steps=5 format=3 uid="uid://qonw4p1wahyy"]
 
 [ext_resource type="Script" uid="uid://ck15nl5fm38n4" path="res://src/objects/main_menu.gd" id="1_bcp2o"]
+[ext_resource type="AudioStream" uid="uid://d3di55jkehmf3" path="res://src/sounds/music/mainmenuhz -- alex.mp3" id="2_02uk5"]
+[ext_resource type="Texture2D" uid="uid://dt3o4umnhhae6" path="res://src/sprites/UI/cage_main_menu.png" id="2_qfxee"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="3_02uk5"]
 
 [node name="MainMenu" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,32 +16,52 @@ offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bcp2o")
+menu_music = ExtResource("2_02uk5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 363.0
+offset_bottom = 639.0
+color = Color(0, 0, 0, 1)
+
+[node name="CageMainMenu" type="Sprite2D" parent="."]
+position = Vector2(168, 186)
+texture = ExtResource("2_qfxee")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 326.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
 layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_02uk5")
 theme_override_font_sizes/font_size = 30
-text = "Start"
+text = "Играть"
+flat = true
 
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_02uk5")
 theme_override_font_sizes/font_size = 30
-text = "Options"
+text = "Настройки"
+flat = true
 
 [node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_02uk5")
 theme_override_font_sizes/font_size = 30
-text = "Quit"
+text = "Выйти"
+flat = true

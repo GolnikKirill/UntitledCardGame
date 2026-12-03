@@ -10,11 +10,15 @@ const SCENE_MENU   = "res://src/objects/main_menu.tscn"
 @onready var rooms_container = $UI/ScrollContainer/MarginContainer/RoomsContainer
 @onready var back_button = $UIT/BackButton
 
+@export var game_map_music: AudioStream
+
 # ============ СТАРТ ============
 func _ready():
 	print("=== GameMap запущена ===")
 	print("RoomsContainer: ", rooms_container)
 	print("BackButton: ", back_button)
+	
+	MusicManager.play_music(game_map_music, 1.5)
 	
 	if back_button:
 		if not back_button.pressed.is_connected(_on_back_button_pressed):
@@ -94,7 +98,13 @@ func _ready():
 				)
 				print("Кнопка %s -> комната %d" % [actual_button.name, room_number])
 				
-			
+				
+												# --- ПОДМЕНА ИКОНКИ ДЛЯ КУЗНИЦЫ И СУНДУКА ---
+			if room_scenes[room_number] == SCENE_FORGE:
+				actual_button.icon = load("res://src/sprites/UI/icons/upgrade_icon.png")
+			elif room_scenes[room_number] == SCENE_CHEST:
+				actual_button.icon = load("res://src/sprites/UI/icons/treasure_icon.png")
+			# ---------------------------------------------
 
 func _get_room_number_from_name(node_name: String) -> int:
 	var digits = ""
@@ -157,7 +167,14 @@ func _on_room_pressed(scene_path: String, room_number: int, tier: int = 1, min_l
 			DataManager.unlocked_level = room_number + 1
 			print("Посещен сундук ", room_number, ". Открыта следующая комната: ", DataManager.unlocked_level)
 		
-	get_tree().change_scene_to_file(scene_path)
+	MusicManager.fade_out_and_stop(1.0)
+	await SceneTransition.change_scene(scene_path)
 
 func _on_back_button_pressed():
-	get_tree().change_scene_to_file(SCENE_MENU)
+	MusicManager.fade_out_and_stop(1.0)
+	await SceneTransition.change_scene(SCENE_MENU)
+	
+func _on_options_pressed():
+	var options_scene = load("res://options.tscn").instantiate()
+	add_child(options_scene)
+	options_scene.open_settings()

@@ -2,7 +2,7 @@ extends Control
 
 func _ready():
 	$AnvilButton.disabled = DataManager.total_upgrade_charges <= 0
-	$AnvilButton/ChargesLabel.text = "x%d" % DataManager.total_upgrade_charges
+	$ChargesLabel.text = "x%d" % DataManager.total_upgrade_charges
 	$AnvilButton.pressed.connect(_on_anvil_pressed)
 	$DeleteButton.pressed.connect(_on_delete_pressed)
 	$InvButton.pressed.connect(_on_inv_pressed)

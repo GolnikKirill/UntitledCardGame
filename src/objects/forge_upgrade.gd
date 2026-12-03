@@ -86,9 +86,9 @@ func _on_upgrade_pressed():
 	
 	# Увеличиваем силу карты в DataManager
 	if type == "deck":
-		DataManager.active_deck_data[index]["power"] += 1
+		DataManager.active_deck_data[index]["power"] += 10
 	else:
-		DataManager.collection_data[index]["power"] += 1
+		DataManager.collection_data[index]["power"] += 10
 		
 	# Тратим одну прокачку
 	DataManager.total_upgrade_charges -= 1

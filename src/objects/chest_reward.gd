@@ -28,6 +28,7 @@ func load_rewards():
 		$HBoxContainer.add_child(vis)
 		vis.show()
 		vis.gui_input.connect(_on_card_clicked.bind(i))
+		print("Карта добавлена. Позиция: ", vis.position, " Размер: ", vis.size)
 
 func _on_card_clicked(event: InputEvent, index: int):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.is_pressed():

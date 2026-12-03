@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://54t50hf1ur6n"]
+
+[ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_0hrjl"]
+[ext_resource type="Script" uid="uid://jqpyq8c13na8" path="res://src/objects/enemies/cave/tier_2/skeleton_mage.gd" id="2_2tlno"]
+
+[node name="Enemy" instance=ExtResource("1_0hrjl")]
+script = ExtResource("2_2tlno")

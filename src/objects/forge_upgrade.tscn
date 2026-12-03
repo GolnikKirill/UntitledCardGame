@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://qbd2w6gr0myl"]
+[gd_scene load_steps=3 format=3 uid="uid://qbd2w6gr0myl"]
 
 [ext_resource type="Script" uid="uid://cxjdigd5frckt" path="res://src/objects/forge_upgrade.gd" id="1_c64g6"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="2_3wcm7"]
 
 [node name="forge_upgrade" type="Control"]
 layout_mode = 3
@@ -44,8 +45,9 @@ theme_override_constants/margin_top = 20
 
 [node name="Label" type="Label" parent="MarginContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
-text = "UPGRADE CARDS"
+theme_override_fonts/font = ExtResource("2_3wcm7")
+theme_override_font_sizes/font_size = 40
+text = "Усилить карты"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]

@@ -19,7 +19,7 @@ var saved_map_layout: Dictionary = {}
 var chest_rewards: Array = []
 
 # --- ПРОГРЕСС ИГРОКА ---
-var unlocked_level: int = 1
+var unlocked_level: int = 11
 var visited_special_rooms: Array[int] = [] # Оставим на всякий случай
 
 # НОВОЕ: Разделяем сундуки и кузницы
@@ -41,7 +41,7 @@ func init_starting_cards():
 		
 	print("=== Генерация стартовой колоды (7 карт) ===")
 	for i in range(7):
-		var power = randi_range(1, 2)
+		var power = randi_range(20, 30)
 		var element = randi_range(0, 3) # 0-3 это базовые стихии
 		active_deck_data.append({
 			"element": element,
@@ -49,3 +49,9 @@ func init_starting_cards():
 		})
 		
 	is_game_initialized = true
+
+func open_settings():
+	var options_scene = load("res://options.tscn").instantiate()
+	get_tree().current_scene.add_child(options_scene)
+	if options_scene.has_method("open_settings"):
+		options_scene.open_settings()

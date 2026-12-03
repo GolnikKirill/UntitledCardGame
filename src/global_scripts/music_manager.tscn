@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cf16opqr00sa2"]
+
+[ext_resource type="Script" uid="uid://hxr13qua0d4v" path="res://src/global_scripts/music_manager.gd" id="1_hy8dy"]
+
+[node name="MusicManager" type="AudioStreamPlayer"]
+bus = &"Music"
+script = ExtResource("1_hy8dy")

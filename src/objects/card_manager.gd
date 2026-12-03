@@ -60,7 +60,7 @@ func update_hand_ui():
 		hand[i].card_tween=create_tween()
 		
 		var card_x = gap + i * (card_width + gap)
-		var card_y = get_viewport_rect().size.y - hand[i].get_rect().size.y*1.3
+		var card_y = get_viewport_rect().size.y - hand[i].get_rect().size.y*1.5
 		
 		hand[i].card_tween.tween_property(hand[i],"position",Vector2(card_x,card_y),0.2)
 		hand[i].start_y=card_y
@@ -81,7 +81,7 @@ func move_random_cards_from_deck() -> void:
 func create_array_of_random_cards(amount: int) -> Array[Card]:
 	var array: Array[Card] = []
 	for i in range(amount):
-		array.append(pick_random_card(1, 3))
+		array.append(pick_random_card(20, 30))
 	return array
 
 func pick_random_card(min_power: int, max_power: int) -> Card:

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3di55jkehmf3"
+path="res://.godot/imported/mainmenuhz -- alex.mp3-cbfd6241859e35ee15efd4d8a6c50b9a.mp3str"
+
+[deps]
+
+source_file="res://src/sounds/music/mainmenuhz -- alex.mp3"
+dest_files=["res://.godot/imported/mainmenuhz -- alex.mp3-cbfd6241859e35ee15efd4d8a6c50b9a.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

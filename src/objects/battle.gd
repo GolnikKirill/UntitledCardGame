@@ -2,12 +2,16 @@ extends Control
 
 class_name Battle
 
+@onready var camera:Camera2D=$Camera2D
+@onready var popup_layer = $PopupLayer
+
 var turn: int = 0
 var active_card: Card = null
 var active_enemy: Enemy = null
 var enemies: Array[Enemy] = []
 var living_enemies: int = 0
 var is_acting: bool = false
+
 
 var player: Player
 
@@ -16,8 +20,7 @@ func _ready() -> void:
 	
 	for i in get_children():
 		if i is Player:
-			player = i
-			
+			player=i
 	CardGlobalTools.card_picked.connect(_on_card_picked)
 	EnemyGlobalTools.enemy_picked.connect(_on_enemy_picked)
 	
@@ -98,9 +101,9 @@ func _check_combat_trigger():
 	if active_card and active_enemy:
 		is_acting = true
 		
+		player.play_attack_sound()
 		if active_card.card_tween and active_card.card_tween.is_running():
 			await active_card.card_tween.finished
-			
 		if active_enemy.scale_tween and active_enemy.scale_tween.is_running():
 			await active_enemy.scale_tween.finished
 		
@@ -117,6 +120,7 @@ func _check_combat_trigger():
 				return
 				
 		elif turn % 2 == 1:
+			camera.add_trauma(0.8)
 			player.take_damage(active_enemy.move_set[_turn], active_card.card_attack)
 			
 		active_enemy.is_turn_taken = true
@@ -222,9 +226,12 @@ func _reset_enemy_selection() -> void:
 
 func _on_victory():
 	DataManager.complete_battle(DataManager.current_room_number)
-	print("Загрузка сцены победы...")
-	get_tree().change_scene_to_file("res://src/objects/victory.tscn")
+	show_result_popup("res://src/objects/victory.tscn")
 
 func _on_defeat():
-	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file("res://src/objects/game_map.tscn")
+	show_result_popup("res://src/objects/defeat.tscn")
+
+func show_result_popup(scene_path: String):
+	var popup = load(scene_path).instantiate()
+	$PopupLayer.add_child(popup)
+	# Никакой анимации здесь! Вся анимация в victory.gd

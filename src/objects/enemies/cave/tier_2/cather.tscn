@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bn6jrintlbq2k"]
+
+[ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_rfvkt"]
+[ext_resource type="Script" uid="uid://bu31inmshsqks" path="res://src/objects/enemies/cave/tier_2/cather.gd" id="2_w0rir"]
+[ext_resource type="Texture2D" uid="uid://doc6jv1vmav0f" path="res://src/sprites/enemies/tier_2/catcher.png" id="3_7pfiv"]
+[ext_resource type="Texture2D" uid="uid://dqkp3ci5o33f" path="res://src/sprites/elements/Plant.png" id="4_mooto"]
+
+[node name="Enemy" instance=ExtResource("1_rfvkt")]
+pivot_offset = Vector2(64, 64)
+script = ExtResource("2_w0rir")
+max_health = 85.0
+health = 85.0
+
+[node name="EnemyRect" parent="." index="0"]
+texture = ExtResource("3_7pfiv")
+
+[node name="HP" parent="EnemyRect/HPBackground" index="1"]
+text = "85/85"
+
+[node name="Power" parent="TurnData/Act" index="0"]
+text = "31"
+
+[node name="Element" parent="TurnData" index="1"]
+texture = ExtResource("4_mooto")

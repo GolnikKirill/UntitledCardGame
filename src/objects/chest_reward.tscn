@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bi58nwx4w473v"]
+[gd_scene load_steps=3 format=3 uid="uid://c37gke6v1odgs"]
 
 [ext_resource type="Script" uid="uid://hasv8ws68nkd" path="res://src/objects/chest_reward.gd" id="1_5f4cm"]
+[ext_resource type="Texture2D" uid="uid://cgvpbgbjohvkl" path="res://src/sprites/UI/treasure_background.png" id="2_ma7xo"]
 
 [node name="chest_reward" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,16 +13,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5f4cm")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.170346, 0.137075, 0.109668, 1)
+[node name="TreasureBackground" type="Sprite2D" parent="."]
+position = Vector2(180, 320)
+texture = ExtResource("2_ma7xo")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

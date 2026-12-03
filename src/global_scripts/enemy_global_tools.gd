@@ -2,6 +2,9 @@ extends Node
 
 signal enemy_picked(this_enemy:Enemy)
 
+const ENEMY_HP_MULTIPLYER:float=1.15
+const ENEMY_ATK_MULTIPLYER:float=1.06
+
 # Указываем пути к папкам, где лежат враги
 var enemy_folders: Array[String] = [
 	"res://src/objects/enemies/cave/tier_1/",

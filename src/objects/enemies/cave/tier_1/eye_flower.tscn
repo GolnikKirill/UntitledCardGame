@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dlev3et18lrpd"]
+
+[ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_as3fx"]
+[ext_resource type="Script" uid="uid://cworjsyopaeri" path="res://src/objects/enemies/cave/tier_1/eye_flower.gd" id="2_qpd8q"]
+[ext_resource type="Texture2D" uid="uid://sjwbnnmnh08a" path="res://src/sprites/enemies/tier_1/eye_flower.png" id="3_6wquj"]
+[ext_resource type="Texture2D" uid="uid://dqkp3ci5o33f" path="res://src/sprites/elements/Plant.png" id="3_qpd8q"]
+
+[node name="Enemy" instance=ExtResource("1_as3fx")]
+pivot_offset = Vector2(64, 64)
+script = ExtResource("2_qpd8q")
+max_health = 45.0
+health = 45.0
+
+[node name="EnemyRect" parent="." index="0"]
+texture = ExtResource("3_6wquj")
+
+[node name="HP" parent="EnemyRect/HPBackground" index="1"]
+text = "45/45"
+
+[node name="Power" parent="TurnData/Act" index="0"]
+text = "15"
+
+[node name="Element" parent="TurnData" index="1"]
+texture = ExtResource("3_qpd8q")

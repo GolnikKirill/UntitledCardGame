@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://be3bkb2aric2m"]
+
+[ext_resource type="Script" uid="uid://cjqrebpfnxqj2" path="res://src/global_scripts/scene_transition.gd" id="1_nkdqa"]
+[ext_resource type="Shader" uid="uid://d1tsxxpt38hml" path="res://src/global_scripts/scene_transition.gdshader" id="1_wn8ru"]
+[ext_resource type="AudioStream" uid="uid://ce2qn7wv57wni" path="res://src/sounds/UI/bubble.wav" id="3_m2dut"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nkdqa"]
+shader = ExtResource("1_wn8ru")
+shader_parameter/progress = 0.0
+shader_parameter/diamond_pixel_size = 40.0
+shader_parameter/wave_spread = 0.5
+shader_parameter/reverse = false
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_moy3f"]
+random_pitch = 1.11
+streams_count = 1
+stream_0/stream = ExtResource("3_m2dut")
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_nkdqa")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_nkdqa")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_moy3f")
+bus = &"SFX"

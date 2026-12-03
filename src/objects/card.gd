@@ -13,8 +13,9 @@ extends Control
 		_update_graphics()
 @export var cardEnemy: Enemy
 @onready var cardRect: TextureRect = $CardRect
-@onready var cardValue: Sprite2D= $CardRect/Value 
+@onready var cardValue: Label= $CardRect/Power 
 var card_attack: Attack
+
 
 var card_tween:Tween
 var is_picked_up:bool=false
@@ -25,15 +26,14 @@ var max_y:float=0.0
 func _update_graphics()->void:
 	if not is_inside_tree() or cardRect==null:
 		return
-	var element_name:String=GlobalTools.ElementType.keys()[element]
-	
-	var cardPath="res://src/sprites/cards/"+element_name+".png"
+	var element_name:String=GlobalTools.ElementType.keys()[element].to_lower()		
+	var cardPath="res://src/sprites/cards/"+element_name+"_card"+".png"
 	if ResourceLoader.exists(cardPath):
 		cardRect.texture=load(cardPath)
 	if cardValue:
-		cardValue.frame=clampi(power-1,0,8)
+		cardValue.text=str(power)
 		
-	card_attack=Attack.new(power,element_name)
+	card_attack=Attack.new(power,element)
 
 
 func _ready() -> void:

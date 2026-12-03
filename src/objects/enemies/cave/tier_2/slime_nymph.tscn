@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhtyanw0pjsqc"]
+
+[ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_abik6"]
+[ext_resource type="Script" uid="uid://dwa6ylketjntj" path="res://src/objects/enemies/cave/tier_2/slime_nymph.gd" id="2_hgdir"]
+[ext_resource type="Texture2D" uid="uid://dpohkki8jg8wf" path="res://src/sprites/enemies/tier_2/slime_nymph.png" id="3_hgdir"]
+
+[node name="Enemy" instance=ExtResource("1_abik6")]
+pivot_offset = Vector2(64, 64)
+script = ExtResource("2_hgdir")
+max_health = 90.0
+health = 90.0
+
+[node name="EnemyRect" parent="." index="0"]
+texture = ExtResource("3_hgdir")
+
+[node name="HP" parent="EnemyRect/HPBackground" index="1"]
+text = "90/90"
+
+[node name="Power" parent="TurnData/Act" index="0"]
+text = "25"

@@ -2,13 +2,19 @@ extends Node
 
 enum ElementType {Water,Fire,Plant,Earth,Life,Death}
 
-func check_element_multiply(beaten_element:String,beat_element:String)->int:
-	var multiplier:int=1
+const ADVANTAGES := {
+	ElementType.Water: ElementType.Fire,
+	ElementType.Fire: ElementType.Plant,
+	ElementType.Plant: ElementType.Earth,
+	ElementType.Earth: ElementType.Water,
+}
+
+func check_element_multiplier(attacker_element: ElementType, defender_element: ElementType) -> int:
+	if ADVANTAGES.get(attacker_element) == defender_element:
+		return 1.5
+	return 1
 	
-	if beat_element=="Water" and beaten_element=="Fire" or\
-	beat_element=="Fire" and beaten_element=="Plant" or\
-	beat_element=="Plant" and beaten_element=="Earth"or\
-	beat_element=="Earth" and beaten_element=="Water":
-		multiplier*=2
-		
-	return multiplier	
+func is_critical_elemetal_damage(attacker_element: ElementType, defender_element: ElementType) -> int:
+	if ADVANTAGES.get(attacker_element) == defender_element:
+		return true
+	return false	
