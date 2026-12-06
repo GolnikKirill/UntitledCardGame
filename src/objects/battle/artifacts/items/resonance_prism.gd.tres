@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArtifactResonancePrism" load_steps=2 format=3 uid="uid://cui8c4tlfajy0"]
+
+[ext_resource type="Script" uid="uid://c5o3v7hm3knxc" path="res://src/objects/battle/artifacts/items/scripts/artifact_resonance_prism.gd.gd" id="1_7lwsf"]
+
+[resource]
+script = ExtResource("1_7lwsf")
+id = "resonance_prism"
+title = "Resonance Prism"
+description = "+15% к силе при крите по стихии"
+metadata/_custom_type_script = "uid://c5o3v7hm3knxc"

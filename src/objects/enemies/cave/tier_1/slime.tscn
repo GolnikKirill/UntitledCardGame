@@ -1,16 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://bgvrh0f38q7dj"]
+[gd_scene load_steps=4 format=3 uid="uid://bgvrh0f38q7dj"]
 
 [ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_xe7qn"]
 [ext_resource type="Script" uid="uid://cbcjy5sr4i46b" path="res://src/objects/enemies/cave/tier_1/Slime.gd" id="2_f2k28"]
+[ext_resource type="AudioStream" uid="uid://c38xl0pj6hutf" path="res://src/sounds/sfx/slime.mp3" id="3_v6op1"]
 
 [node name="Enemy" instance=ExtResource("1_xe7qn")]
-pivot_offset = Vector2(64, 64)
+pivot_offset = Vector2(64, 91.5)
 script = ExtResource("2_f2k28")
 max_health = 50.0
 health = 50.0
 
-[node name="HP" parent="EnemyRect/HPBackground" index="1"]
-text = "50/50"
-
 [node name="Power" parent="TurnData/Act" index="0"]
-text = "15"
+text = "21"
+
+[node name="SFX" parent="." index="4"]
+stream = ExtResource("3_v6op1")
+volume_db = -10.0
+max_polyphony = 10
+
+[node name="DamageBar" parent="HPBackground" index="0"]
+color = Color(1, 0.835294, 0, 1)
+
+[node name="HPBar" parent="HPBackground" index="1"]
+color = Color(1, 0.133333, 0.133333, 1)
+
+[node name="HP" parent="HPBackground" index="2"]
+text = "50/50"

@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpl3hrexiqc8i"]
+
+[ext_resource type="Script" uid="uid://c68qyrxr3a5ia" path="res://src/objects/battle/discard.gd" id="1_5angl"]
+[ext_resource type="Texture2D" uid="uid://ojbb4w2ivq0t" path="res://src/sprites/elements/discard_icon.png" id="1_ygjoa"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="3_1tfs2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1tfs2"]
+random_pitch = 1.15
+streams_count = 1
+
+[node name="discard" type="Control"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset = Vector2(32, 32)
+script = ExtResource("1_5angl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+texture = ExtResource("1_ygjoa")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 84.0
+offset_bottom = 19.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_1tfs2")
+theme_override_font_sizes/font_size = 13
+text = "СБРОС КАРТЫ"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_1tfs2")

@@ -1,6 +1,6 @@
 extends Control
 
-const CARD_SCENE = preload("res://src/objects/card.tscn")
+const CARD_SCENE = preload(FilePath.CARD_SCENE)
 
 func _ready():
 	# Кнопка Назад (проверяем, существует ли она, чтобы не было ошибок)
@@ -36,7 +36,7 @@ func load_all_cards():
 		vis_card.show()
 
 func _on_back_pressed():
-	get_tree().change_scene_to_file("res://src/objects/game_map.tscn")
+	get_tree().change_scene_to_file(FilePath.GAME_MAP)
 
 # --- ЛОГИКА ПРИЕМА КАРТ (Drop) ---
 # Эта функция позволяет верхней панели принимать карты

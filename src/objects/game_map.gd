@@ -1,11 +1,5 @@
 extends Node2D
 
-# ============ ПУТИ К СЦЕНАМ ============
-const SCENE_BATTLE = "res://src/objects/battle.tscn"
-const SCENE_FORGE  = "res://src/objects/forge.tscn"
-const SCENE_CHEST  = "res://src/objects/chest.tscn"
-const SCENE_MENU   = "res://src/objects/main_menu.tscn"
-
 # ============ УЗЛЫ ============
 @onready var rooms_container = $UI/ScrollContainer/MarginContainer/RoomsContainer
 @onready var back_button = $UIT/BackButton
@@ -74,7 +68,7 @@ func _ready():
 					# 2. ЕСЛИ КОМНАТА ОТКРЫТА, проверяем её состояние
 					
 					# Если это сундук и мы его уже посещали — блокируем
-					if room_scenes[room_number] == SCENE_CHEST:
+					if room_scenes[room_number] == FilePath.CHEST:
 						if room_number in DataManager.visited_chests:
 							is_locked = true
 							
@@ -100,9 +94,9 @@ func _ready():
 				
 				
 												# --- ПОДМЕНА ИКОНКИ ДЛЯ КУЗНИЦЫ И СУНДУКА ---
-			if room_scenes[room_number] == SCENE_FORGE:
+			if room_scenes[room_number] == FilePath.FORGE:
 				actual_button.icon = load("res://src/sprites/UI/icons/upgrade_icon.png")
-			elif room_scenes[room_number] == SCENE_CHEST:
+			elif room_scenes[room_number] == FilePath.CHEST:
 				actual_button.icon = load("res://src/sprites/UI/icons/treasure_icon.png")
 			# ---------------------------------------------
 
@@ -117,13 +111,13 @@ func _get_room_number_from_name(node_name: String) -> int:
 
 func generate_rooms() -> Dictionary:
 	var rooms = {
-		1: SCENE_BATTLE, 2: SCENE_BATTLE, 3: null,
-		4: SCENE_BATTLE, 5: SCENE_BATTLE, 6: null,
-		7: SCENE_BATTLE, 8: null, 9: SCENE_BATTLE,
-		10: null, 11: SCENE_BATTLE,
+		1: FilePath.BATTLE_SCENE, 2: FilePath.BATTLE_SCENE, 3: null,
+		4: FilePath.BATTLE_SCENE, 5: FilePath.BATTLE_SCENE, 6: null,
+		7: FilePath.BATTLE_SCENE, 8: null, 9: FilePath.BATTLE_SCENE,
+		10: null, 11: FilePath.BATTLE_SCENE,
 	}
 	
-	var random_pool = [SCENE_FORGE, SCENE_FORGE, SCENE_CHEST, SCENE_CHEST]
+	var random_pool = [FilePath.FORGE, FilePath.FORGE, FilePath.CHEST, FilePath.CHEST]
 	random_pool.shuffle()
 	
 	var slots = [3, 6, 8, 10]
@@ -136,7 +130,7 @@ func _on_room_pressed(scene_path: String, room_number: int, tier: int = 1, min_l
 	DataManager.battle_room_number = room_number 
 	print(">>> Открывается комната %d (путь: %s)" % [room_number, scene_path])
 	
-	if scene_path == SCENE_BATTLE:
+	if scene_path == FilePath.BATTLE_SCENE:
 		DataManager.battle_tier = tier
 		DataManager.battle_min_lvl = min_l
 		DataManager.battle_max_lvl = max_l
@@ -144,7 +138,7 @@ func _on_room_pressed(scene_path: String, room_number: int, tier: int = 1, min_l
 		DataManager.battle_max_enemies = max_c
 	
 	# --- ЛОГИКА КУЗНИЦЫ: Даем прокачки и ОТКРЫВАЕМ СЛЕДУЮЩИЙ УРОВЕНЬ ---
-	if scene_path == SCENE_FORGE:
+	if scene_path == FilePath.FORGE:
 		if not room_number in DataManager.visited_forges:
 			var charges = randi_range(2, 4)
 			DataManager.total_upgrade_charges += charges
@@ -159,7 +153,7 @@ func _on_room_pressed(scene_path: String, room_number: int, tier: int = 1, min_l
 			print("Посещена кузница ", room_number, ". Открыта следующая комната: ", DataManager.unlocked_level)
 		
 	# --- ЛОГИКА СУНДУКА: Помечаем посещенным и ОТКРЫВАЕМ СЛЕДУЮЩИЙ УРОВЕНЬ ---
-	if scene_path == SCENE_CHEST:
+	if scene_path == FilePath.CHEST:
 		DataManager.visited_chests.append(room_number)
 		
 		# Открываем следующий уровень
@@ -172,7 +166,7 @@ func _on_room_pressed(scene_path: String, room_number: int, tier: int = 1, min_l
 
 func _on_back_button_pressed():
 	MusicManager.fade_out_and_stop(1.0)
-	await SceneTransition.change_scene(SCENE_MENU)
+	await SceneTransition.change_scene(FilePath.MAIN_MENU)
 	
 func _on_options_pressed():
 	var options_scene = load("res://options.tscn").instantiate()

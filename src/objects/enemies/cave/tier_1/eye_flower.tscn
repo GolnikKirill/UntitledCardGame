@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dqkp3ci5o33f" path="res://src/sprites/elements/Plant.png" id="3_qpd8q"]
 
 [node name="Enemy" instance=ExtResource("1_as3fx")]
-pivot_offset = Vector2(64, 64)
+pivot_offset = Vector2(64, 91.5)
 script = ExtResource("2_qpd8q")
 max_health = 45.0
 health = 45.0
@@ -14,11 +14,20 @@ health = 45.0
 [node name="EnemyRect" parent="." index="0"]
 texture = ExtResource("3_6wquj")
 
-[node name="HP" parent="EnemyRect/HPBackground" index="1"]
-text = "45/45"
-
 [node name="Power" parent="TurnData/Act" index="0"]
-text = "15"
+text = "22"
 
 [node name="Element" parent="TurnData" index="1"]
 texture = ExtResource("3_qpd8q")
+
+[node name="SFX" parent="." index="4"]
+volume_db = -10.0
+
+[node name="DamageBar" parent="HPBackground" index="0"]
+color = Color(1, 0.835294, 0, 1)
+
+[node name="HPBar" parent="HPBackground" index="1"]
+color = Color(1, 0.133333, 0.133333, 1)
+
+[node name="HP" parent="HPBackground" index="2"]
+text = "45/45"

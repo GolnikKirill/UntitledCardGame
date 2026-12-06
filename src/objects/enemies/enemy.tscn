@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b6miae4vyfwff" path="res://src/sprites/enemies/tier_1/slime.png" id="1_p1d7l"]
 [ext_resource type="Texture2D" uid="uid://vhvsjj0btutv" path="res://src/sprites/type/Shield.png" id="2_tdtqs"]
-[ext_resource type="Texture2D" uid="uid://db7t548apewj4" path="res://src/sprites/elements/water.png" id="3_p1d7l"]
+[ext_resource type="Texture2D" uid="uid://db7t548apewj4" path="res://src/sprites/elements/Water.png" id="3_p1d7l"]
 [ext_resource type="FontFile" uid="uid://cb4c4w0twh2kk" path="res://src/fonts/LowresPixel-Regular.otf" id="3_uo5xy"]
 [ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="4_hexct"]
 [ext_resource type="AudioStream" uid="uid://bwamrdxpwd2ue" path="res://src/sounds/attack/taking_damage.mp3" id="6_m44hc"]
@@ -41,6 +41,7 @@ streams_count = 1
 stream_0/stream = ExtResource("7_inu2t")
 
 [node name="Enemy" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 128.0
@@ -53,65 +54,8 @@ layout_mode = 0
 offset_top = 1.0
 offset_right = 64.0
 offset_bottom = 65.0
+pivot_offset = Vector2(64, 128)
 texture = ExtResource("1_p1d7l")
-
-[node name="LevelBackground" type="ColorRect" parent="EnemyRect"]
-layout_mode = 0
-offset_left = 101.0
-offset_top = 111.0
-offset_right = 119.0
-offset_bottom = 134.0
-color = Color(0, 0, 0, 1)
-metadata/_edit_group_ = true
-
-[node name="Level" type="Label" parent="EnemyRect/LevelBackground"]
-visibility_layer = 3
-texture_filter = 1
-layout_mode = 0
-offset_right = 31.0
-offset_bottom = 40.0
-scale = Vector2(0.58, 0.58)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("3_uo5xy")
-theme_override_font_sizes/font_size = 29
-text = "1"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 1
-
-[node name="HPBackground" type="ColorRect" parent="EnemyRect"]
-layout_mode = 0
-offset_top = 121.0
-offset_right = 99.0
-offset_bottom = 134.0
-color = Color(0, 0, 0, 1)
-metadata/_edit_group_ = true
-
-[node name="HPBar" type="ColorRect" parent="EnemyRect/HPBackground"]
-layout_direction = 2
-layout_mode = 0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 97.0
-offset_bottom = 11.0
-color = Color(0.625575, 1.43189e-06, 5.77569e-07, 1)
-
-[node name="HP" type="Label" parent="EnemyRect/HPBackground"]
-layout_mode = 0
-offset_top = -6.0
-offset_right = 151.0
-offset_bottom = 24.0
-scale = Vector2(0.66, 0.66)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_fonts/font = ExtResource("3_uo5xy")
-theme_override_font_sizes/font_size = 29
-text = "1/1"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-text_direction = 1
 
 [node name="TurnData" type="HBoxContainer" parent="."]
 texture_filter = 1
@@ -155,3 +99,72 @@ stream = SubResource("AudioStreamRandomizer_sa6i5")
 
 [node name="ParryPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_qchl1")
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+
+[node name="HPBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 122.0
+offset_right = 99.0
+offset_bottom = 135.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_group_ = true
+
+[node name="DamageBar" type="ColorRect" parent="HPBackground"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 97.0
+offset_bottom = 11.0
+color = Color(0.95, 0.8, 0.2, 1)
+
+[node name="HPBar" type="ColorRect" parent="HPBackground"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 97.0
+offset_bottom = 11.0
+color = Color(0.787542, 4.16331e-06, 5.77569e-07, 1)
+
+[node name="HP" type="Label" parent="HPBackground"]
+layout_mode = 0
+offset_top = -6.0
+offset_right = 151.0
+offset_bottom = 24.0
+scale = Vector2(0.66, 0.66)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_uo5xy")
+theme_override_font_sizes/font_size = 29
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+text_direction = 1
+
+[node name="LevelBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 112.0
+offset_right = 119.0
+offset_bottom = 135.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_group_ = true
+
+[node name="Level" type="Label" parent="LevelBackground"]
+visibility_layer = 3
+texture_filter = 1
+layout_mode = 0
+offset_right = 31.0
+offset_bottom = 40.0
+scale = Vector2(0.58, 0.58)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_uo5xy")
+theme_override_font_sizes/font_size = 29
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1

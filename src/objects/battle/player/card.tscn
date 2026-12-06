@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbxjvlgbg0jdr"]
+
+[ext_resource type="Script" uid="uid://2ko7c02slqm4" path="res://src/objects/battle/player/card.gd" id="1_yydsh"]
+[ext_resource type="Texture2D" uid="uid://c33d7qn7ni1w6" path="res://src/sprites/cards/fire_card.png" id="2_ipjng"]
+[ext_resource type="FontFile" uid="uid://cb4c4w0twh2kk" path="res://src/fonts/LowresPixel-Regular.otf" id="3_ipjng"]
+
+[node name="Card" type="Control"]
+custom_minimum_size = Vector2(80, 160)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 160.0
+script = ExtResource("1_yydsh")
+
+[node name="CardRect" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 64.0
+pivot_offset = Vector2(16, 32)
+texture = ExtResource("2_ipjng")
+
+[node name="Power" type="Label" parent="CardRect"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 71.0
+offset_right = 79.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_ipjng")
+theme_override_font_sizes/font_size = 41
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -23,7 +23,7 @@ func _ready():
 func _on_start_pressed():
 	#print("Нажата кнопка Start")
 	MusicManager.fade_out_and_stop(1.0)
-	await SceneTransition.change_scene("res://src/objects/game_map.tscn")
+	await SceneTransition.change_scene(FilePath.GAME_MAP)
 
 func _on_options_pressed():
 	var options_scene = load("res://options.tscn").instantiate()

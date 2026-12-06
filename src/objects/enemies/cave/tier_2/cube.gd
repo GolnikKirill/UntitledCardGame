@@ -2,7 +2,7 @@
 extends Enemy
 
 func _init_move_set() -> void:
-	base_power=24
+	base_power=30
 	base_health=115
 	move_set = [
 		Attack.new(resulting_power*0.8, GlobalTools.ElementType.Earth),
@@ -12,7 +12,7 @@ func _init_move_set() -> void:
 	
 	if move_set.size() > 0:
 		update_turn_data(move_set[0], 0)
-	
+	experience=25
 
 func _update_graphics() -> void:
 	if not enemy_rect: return

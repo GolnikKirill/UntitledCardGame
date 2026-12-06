@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=2 format=3 uid="uid://ccyudcoldy5hn"]
+
+[ext_resource type="Script" uid="uid://daprvq8w6q0ak" path="res://src/objects/battle/artifacts/artifact_stat_boost.gd" id="1_ybim4"]
+
+[resource]
+script = ExtResource("1_ybim4")
+flat_attack_bonus = 4.0
+attack_multiplier = 1.0
+flat_defense_bonus = -3.0
+defense_multiplier = 1.0
+restrict_to_element = false
+target_element = 1
+id = "glass_blade"
+title = "Glass Blade"
+description = "+4 ко всем атакам, -3 к защите"
+metadata/_custom_type_script = "uid://daprvq8w6q0ak"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArtifactVampireCrystal" load_steps=2 format=3 uid="uid://fbbrc6npmkdb"]
+
+[ext_resource type="Script" uid="uid://dqxd86asth0ik" path="res://src/objects/battle/artifacts/items/scripts/artifact_bloodstone_crystal.gd" id="1_b7yf0"]
+
+[resource]
+script = ExtResource("1_b7yf0")
+heal_on_kill = 4.0
+id = "bloodstone_crystal"
+title = "Bloodstone Crystal"
+description = "+4 ХП за каждого убитого врага"
+metadata/_custom_type_script = "uid://dqxd86asth0ik"

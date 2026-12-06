@@ -1,0 +1,158 @@
+[gd_scene load_steps=15 format=3 uid="uid://c2lecurou7t8d"]
+
+[ext_resource type="Script" uid="uid://ekjgu8hhb4wk" path="res://src/objects/battle/player/player.gd" id="1_06am8"]
+[ext_resource type="PackedScene" uid="uid://c6wyyoajwl6bs" path="res://src/objects/battle/player/card_manager.tscn" id="1_gmttd"]
+[ext_resource type="FontFile" uid="uid://cb4c4w0twh2kk" path="res://src/fonts/LowresPixel-Regular.otf" id="3_rmx3l"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="3_ymq4o"]
+[ext_resource type="AudioStream" uid="uid://shvjc0gkvfvq" path="res://src/sounds/attack/magic_attack.wav" id="4_pbk2f"]
+[ext_resource type="AudioStream" uid="uid://bdkcs7q7i3lhq" path="res://src/sounds/attack/hurt_1.wav" id="5_qa4ew"]
+[ext_resource type="AudioStream" uid="uid://dhtfcequx78vg" path="res://src/sounds/attack/hurt_2.wav" id="6_1v0ft"]
+[ext_resource type="AudioStream" uid="uid://bi7xsphf0lwig" path="res://src/sounds/attack/hurt_3.wav" id="7_ymq4o"]
+[ext_resource type="AudioStream" uid="uid://bmfu1pigi3vlh" path="res://src/sounds/attack/hurt_4.wav" id="8_c3guc"]
+[ext_resource type="AudioStream" uid="uid://lp8fo4obfi" path="res://src/sounds/attack/Parry1.ogg" id="9_1v0ft"]
+[ext_resource type="Script" uid="uid://cfxrq7xyw3nfo" path="res://src/objects/battle/camera_2d.gd" id="11_c3guc"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vk1h5"]
+random_pitch = 1.15
+streams_count = 1
+stream_0/stream = ExtResource("4_pbk2f")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b3xfn"]
+random_pitch = 1.15
+streams_count = 4
+stream_0/stream = ExtResource("5_qa4ew")
+stream_1/stream = ExtResource("6_1v0ft")
+stream_2/stream = ExtResource("7_ymq4o")
+stream_3/stream = ExtResource("8_c3guc")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ymq4o"]
+random_pitch = 1.15
+streams_count = 1
+stream_0/stream = ExtResource("9_1v0ft")
+
+[node name="Player" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_06am8")
+
+[node name="card_manager" parent="." instance=ExtResource("1_gmttd")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EXPBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 594.0
+offset_right = 313.0
+offset_bottom = 615.0
+color = Color(0, 0, 0, 1)
+
+[node name="EXPBar" type="ColorRect" parent="EXPBackground"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 8.0
+offset_right = 263.0
+offset_bottom = 18.0
+color = Color(0.778816, 0.778816, 1.15514e-06, 1)
+
+[node name="EXP" type="Label" parent="EXPBackground"]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 3.0
+offset_right = 323.0
+offset_bottom = 44.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_ymq4o")
+theme_override_font_sizes/font_size = 30
+text = "EXP"
+
+[node name="LevelLabel" type="Label" parent="EXPBackground"]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 5.0
+offset_right = 22.0
+offset_bottom = 46.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_ymq4o")
+theme_override_font_sizes/font_size = 30
+text = "LV:"
+
+[node name="HealthBackground" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 572.445
+offset_right = 317.0
+offset_bottom = 602.445
+color = Color(0, 0, 0, 1)
+
+[node name="HP" type="Label" parent="HealthBackground"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = -7.44
+offset_right = 316.0
+offset_bottom = 77.56
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("3_ymq4o")
+theme_override_font_sizes/font_size = 40
+text = "HP
+"
+
+[node name="DamageBar" type="ColorRect" parent="HealthBackground"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 270.0
+offset_bottom = 27.0
+color = Color(0.9, 0.75, 0.2, 1)
+
+[node name="HealthBar" type="ColorRect" parent="HealthBackground"]
+layout_direction = 2
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 270.0
+offset_bottom = 27.0
+color = Color(0.625575, 1.43189e-06, 5.77569e-07, 1)
+
+[node name="HealthLabel" type="Label" parent="HealthBackground/HealthBar"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 112.0
+offset_top = -2.0
+offset_right = 164.0
+offset_bottom = 28.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_rmx3l")
+theme_override_font_sizes/font_size = 29
+text = "1/1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="AttackPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_vk1h5")
+volume_db = -10.786
+
+[node name="HitPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_b3xfn")
+
+[node name="ParryPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_ymq4o")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("11_c3guc")
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.85, 0.05, 0.05, 0)

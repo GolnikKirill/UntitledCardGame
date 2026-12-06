@@ -1,0 +1,202 @@
+[gd_scene load_steps=5 format=3 uid="uid://iropyjvpbg06"]
+
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="1_qdf4x"]
+[ext_resource type="Script" uid="uid://cwde0djqikf8n" path="res://src/objects/battle/ui/level_up_popup.gd" id="1_upjjd"]
+[ext_resource type="FontFile" uid="uid://diwq6dutpjnik" path="res://src/fonts/EpilepsySansBold.ttf" id="2_myqlh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myqlh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 12
+border_width_top = 10
+border_width_right = 12
+border_width_bottom = 10
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[node name="level_up_popup" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_upjjd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 638.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="ChoicesContainer"]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(100, 100, 0, 1)
+theme_override_fonts/font = ExtResource("2_myqlh")
+theme_override_font_sizes/font_size = 30
+text = "НОВЫЙ УРОВЕНЬ! 
+Выберите награду"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Choice" type="PanelContainer" parent="ChoicesContainer"]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="ChoicesContainer/Choice/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice/HBoxContainer/IconRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChoicesContainer/Choice/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="ChoicesContainer/Choice/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 25
+text = "Название артефакта"
+
+[node name="DescriptionLabel" type="Label" parent="ChoicesContainer/Choice/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 20
+text = "Описание артефактаааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа
+"
+autowrap_mode = 3
+
+[node name="ClickButton" type="Button" parent="ChoicesContainer/Choice"]
+layout_mode = 2
+flat = true
+
+[node name="Choice2" type="PanelContainer" parent="ChoicesContainer"]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="ChoicesContainer/Choice2/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice2/HBoxContainer/IconRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChoicesContainer/Choice2/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="ChoicesContainer/Choice2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 25
+text = "Название артефакта"
+
+[node name="DescriptionLabel" type="Label" parent="ChoicesContainer/Choice2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 20
+text = "Описание артефактаааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа
+"
+autowrap_mode = 3
+
+[node name="ClickButton" type="Button" parent="ChoicesContainer/Choice2"]
+layout_mode = 2
+flat = true
+
+[node name="Choice3" type="PanelContainer" parent="ChoicesContainer"]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice3"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="ChoicesContainer/Choice3/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice3/HBoxContainer/IconRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChoicesContainer/Choice3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="ChoicesContainer/Choice3/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 25
+text = "Название артефакта"
+
+[node name="DescriptionLabel" type="Label" parent="ChoicesContainer/Choice3/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_qdf4x")
+theme_override_font_sizes/font_size = 20
+text = "Описание артефактаааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа
+"
+autowrap_mode = 3
+
+[node name="ClickButton" type="Button" parent="ChoicesContainer/Choice3"]
+layout_mode = 2
+flat = true

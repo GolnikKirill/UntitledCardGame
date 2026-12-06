@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=2 format=3 uid="uid://dfvdbyym7plye"]
+
+[ext_resource type="Script" uid="uid://daprvq8w6q0ak" path="res://src/objects/battle/artifacts/artifact_stat_boost.gd" id="1_pjgwy"]
+
+[resource]
+script = ExtResource("1_pjgwy")
+flat_attack_bonus = 0.0
+attack_multiplier = 1.0
+flat_defense_bonus = 4.0
+defense_multiplier = 1.0
+restrict_to_element = true
+target_element = 3
+id = "rootbark_shell"
+title = "Rootbark Shell"
+description = "+4 к защите картами Земли"
+metadata/_custom_type_script = "uid://daprvq8w6q0ak"
