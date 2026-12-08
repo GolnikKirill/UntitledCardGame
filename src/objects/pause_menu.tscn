@@ -1,0 +1,95 @@
+[gd_scene load_steps=4 format=3 uid="uid://c14hbcnqcxryw"]
+
+[ext_resource type="Script" uid="uid://dkunmlubayai6" path="res://src/objects/pause_menu.gd" id="1_87sbj"]
+[ext_resource type="FontFile" uid="uid://diwq6dutpjnik" path="res://src/fonts/EpilepsySansBold.ttf" id="1_u0g84"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="2_87sbj"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+script = ExtResource("1_87sbj")
+
+[node name="RootControl" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DimBG" type="ColorRect" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="CenterContainer" type="CenterContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="RootControl/CenterContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="RootControl/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootControl/CenterContainer/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_u0g84")
+theme_override_font_sizes/font_size = 40
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "Продолжить"
+
+[node name="InventoryButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "Инвентарь"
+
+[node name="MapButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "На карту"
+
+[node name="OptionsButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "Настройки"
+
+[node name="MainMenuButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "Главное меню"
+
+[node name="QuitButton" type="Button" parent="RootControl/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_87sbj")
+theme_override_font_sizes/font_size = 30
+text = "Выйти из игры
+"

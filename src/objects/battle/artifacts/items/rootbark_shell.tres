@@ -11,6 +11,6 @@ defense_multiplier = 1.0
 restrict_to_element = true
 target_element = 3
 id = "rootbark_shell"
-title = "Rootbark Shell"
+title = "Корневой панцирь"
 description = "+4 к защите картами Земли"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

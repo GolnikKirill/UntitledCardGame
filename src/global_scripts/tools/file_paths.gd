@@ -56,6 +56,12 @@ const CHEST_REWARD: String = "res://src/objects/treasure/chest_reward.tscn"
 ## Окно выбора награды за повышение уровня
 const LEVEL_UP_POPUP: String="res://src/objects/battle/ui/level_up_popup.tscn"
 
+## Окно инвентаря
+const UNIVERSAL_INVENTORY: String ="res://src/objects/universal_inventory.tscn"
+
+## Мобильное меню паузы
+const PAUSE_MENU: String ="res://src/objects/pause_menu.tscn"
+
 
 # --- ГЛОБАЛЬНЫЕ СЦЕНЫ И ЭФФЕКТЫ (src/global_scripts/) ---
 

@@ -11,6 +11,6 @@ defense_multiplier = 1.0
 restrict_to_element = true
 target_element = 1
 id = "salamander_ember"
-title = "Salamander Ember"
+title = "Уголь саламандры"
 description = "+4 к атаке картами Огня"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_7lwsf")
 id = "resonance_prism"
-title = "Resonance Prism"
+title = "Призма резонанса"
 description = "+15% к силе при крите по стихии"
 metadata/_custom_type_script = "uid://c5o3v7hm3knxc"

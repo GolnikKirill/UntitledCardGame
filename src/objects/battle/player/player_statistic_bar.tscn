@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3 uid="uid://ctdrs3gs02qch"]
+
+[ext_resource type="Script" uid="uid://cgfw72qdghoaw" path="res://src/objects/battle/player/player_statistic_bar.gd" id="1_6pxlw"]
+[ext_resource type="Texture2D" uid="uid://bkx54q8a178rv" path="res://src/sprites/UI/statistic/statistic_bar_background.png" id="1_hof5x"]
+[ext_resource type="Texture2D" uid="uid://3plxbrf3i4rt" path="res://src/sprites/UI/statistic/damage_bar.png" id="2_6pxlw"]
+[ext_resource type="Texture2D" uid="uid://dashn6rpllyve" path="res://src/sprites/UI/statistic/hp_bar.png" id="2_if1oe"]
+[ext_resource type="Texture2D" uid="uid://b4lqymcauy8im" path="res://src/sprites/UI/statistic/exp_bar.png" id="3_6pxlw"]
+[ext_resource type="Texture2D" uid="uid://bblwcn1fcb5jj" path="res://src/sprites/UI/statistic/statistic_barpng.png" id="4_m6can"]
+[ext_resource type="Texture2D" uid="uid://cjq4dmw4lxg27" path="res://src/sprites/UI/statistic/heart_icon.png" id="5_m6olt"]
+[ext_resource type="Texture2D" uid="uid://dghcq6hkffi7g" path="res://src/sprites/UI/statistic/exp_orb_base_icon.png" id="6_mkmsq"]
+[ext_resource type="Texture2D" uid="uid://da7vmsmd5yi7a" path="res://src/sprites/UI/statistic/exp_orb_spec_icon.png" id="7_yla0p"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="10_m6can"]
+
+[node name="PlayerStatisticBar" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1_6pxlw")
+
+[node name="StatisticBarBackground" type="Sprite2D" parent="."]
+texture = ExtResource("1_hof5x")
+
+[node name="DamageBar" type="TextureProgressBar" parent="StatisticBarBackground"]
+offset_left = -138.0
+offset_top = -21.0
+offset_right = 137.0
+offset_bottom = -1.0
+step = 0.1
+fill_mode = 1
+texture_progress = ExtResource("2_6pxlw")
+
+[node name="HpBar" type="TextureProgressBar" parent="StatisticBarBackground"]
+offset_left = -138.0
+offset_top = -21.0
+offset_right = 137.0
+offset_bottom = -1.0
+step = 0.01
+fill_mode = 1
+texture_progress = ExtResource("2_if1oe")
+
+[node name="ExpBar" type="TextureProgressBar" parent="StatisticBarBackground"]
+offset_left = -89.0
+offset_top = 12.0
+offset_right = 142.0
+offset_bottom = 25.0
+step = 0.01
+fill_mode = 1
+texture_progress = ExtResource("3_6pxlw")
+
+[node name="StatisticBarpng" type="Sprite2D" parent="StatisticBarBackground"]
+texture = ExtResource("4_m6can")
+
+[node name="HeartIcon" type="Sprite2D" parent="StatisticBarBackground"]
+position = Vector2(144, -20)
+texture = ExtResource("5_m6olt")
+
+[node name="ExpOrbBaseIcon" type="Sprite2D" parent="StatisticBarBackground"]
+position = Vector2(145, 21)
+texture = ExtResource("6_mkmsq")
+
+[node name="ExpOrbSpecIcon" type="Sprite2D" parent="StatisticBarBackground/ExpOrbBaseIcon"]
+texture = ExtResource("7_yla0p")
+
+[node name="HP" type="Label" parent="StatisticBarBackground"]
+offset_left = -151.0
+offset_top = -34.0
+offset_right = 150.0
+offset_bottom = 12.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("10_m6can")
+theme_override_font_sizes/font_size = 30
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level" type="Label" parent="StatisticBarBackground"]
+offset_left = -146.0
+offset_top = 6.0
+offset_right = 153.0
+offset_bottom = 37.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("10_m6can")
+theme_override_font_sizes/font_size = 30
+text = "LVL: 1"
+vertical_alignment = 1

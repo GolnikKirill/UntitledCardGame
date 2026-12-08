@@ -11,6 +11,6 @@ defense_multiplier = 1.12
 restrict_to_element = false
 target_element = 1
 id = "runic_totem"
-title = "Runic Totem"
+title = "Рунический тотем"
 description = "*1.12 к атаке и защите всех карт"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

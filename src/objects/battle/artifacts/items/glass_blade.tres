@@ -11,6 +11,6 @@ defense_multiplier = 1.0
 restrict_to_element = false
 target_element = 1
 id = "glass_blade"
-title = "Glass Blade"
+title = "Стеклянный клинок"
 description = "+4 ко всем атакам, -3 к защите"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

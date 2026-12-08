@@ -4,10 +4,12 @@ class_name Battle
 
 @onready var camera:Camera2D=$Camera2D
 @onready var popup_layer = $PopupLayer
-@onready var menu_button:MenuButton=$MenuButton
+@onready var menu_button:Button=$MenuButton
 @onready var discard:Discard=$Discard
 
 @onready var player: Player=$Player
+var pending_curse_debuff: float = 0.0 # Накопится сейчас, сработает в следующем раунде
+var active_curse_debuff: float = 0.0  # Действует на игрока в текущем раунде
 
 var turn: int = 0
 var active_card: Card = null
@@ -20,6 +22,7 @@ var is_acting: bool = false
 
 
 func _ready() -> void:
+	#menu_button.pressed.connect(DataManager.toggle_pause_menu)
 	DataManager.current_room_number = DataManager.battle_room_number
 	
 	player.experience=DataManager.current_player_experience
@@ -67,6 +70,8 @@ func set_active_card(new_card: Card) -> void:
 		
 # --- ЛЕЧЕНИЕ (Карта Жизни) ---
 	if active_card.card_attack and active_card.card_attack.is_heal:
+		_reset_enemy_selection()
+		_reset_discard_selection()
 		is_acting = true
 		await get_tree().create_timer(0.3).timeout # Ждем, пока карта поднимется
 	
@@ -113,6 +118,27 @@ func _check_combat_trigger() -> void:
 	is_acting = true
 	await _wait_for_animations()
 	
+	# --- НОВОЕ: КАРТА ПРОКЛЯТИЯ (Тактический дебафф без траты хода) ---
+	if active_card.card_attack and active_card.card_attack.is_debuff:
+		var curse_power: float = active_card.card_attack.damage
+		active_enemy.apply_curse(curse_power, turn)
+		
+		# Игрок получит 50% - 100% от силы проклятия в СЛЕДУЮЩЕМ раунде
+		var backlash: float = roundf(curse_power * randf_range(0.5, 1.0))
+		pending_curse_debuff += backlash
+		
+		_show_curse_warning("У этого будут последствия...")
+		
+		var used_curse_card: Card = active_card
+		_after_card_is_used()
+		CardGlobalTools.card_is_used.emit(used_curse_card)
+		
+		await get_tree().create_timer(0.35).timeout
+		_reset_enemy_selection()
+		is_acting = false
+		return
+	# ------------------------------------------------------------------
+	
 	# 1. ЕДИНЫЙ РАСЧЕТ БОЯ ЧЕРЕЗ КАЛЬКУЛЯТОР И АРТЕФАКТЫ
 	var enemy_step = active_enemy.move_set[turn % active_enemy.move_set.size()]
 	var is_player_attacking = (turn % 2 == 0)
@@ -120,10 +146,12 @@ func _check_combat_trigger() -> void:
 	
 	var ctx: DamageContext
 	if is_player_attacking:
-		ctx = CombatCalculator.calculate(active_card.card_attack, enemy_step, true, artifacts)
-		active_enemy.take_damage(ctx.final_damage) # Передаем готовый урон!
+		ctx = CombatCalculator.calculate(active_card.card_attack, 
+		enemy_step, true, artifacts, active_curse_debuff)
+		active_enemy.take_damage(ctx.final_damage, ctx.is_critical) # Передаем готовый урон!
 	else:
-		ctx = CombatCalculator.calculate(enemy_step, active_card.card_attack, false, artifacts)
+		ctx = CombatCalculator.calculate(enemy_step, 
+		active_card.card_attack, false, artifacts, active_curse_debuff)
 		active_enemy.play_attack_animation()
 		player.take_damage(ctx.final_damage, ctx.is_critical)
 		
@@ -132,7 +160,7 @@ func _check_combat_trigger() -> void:
 			art.on_player_defended(player, active_enemy, ctx.final_damage)
 	
 	# 2. ПРОВЕРКА ПОБЕДЫ ИЛИ ПОРАЖЕНИЯ
-	if _check_battle_end():
+	if await _check_battle_end():
 		return
 		
 	# 3. ЗАВЕРШЕНИЕ ХОДА ЦЕЛИ И ПЕРЕХОД НА СЛЕДУЮЩИЙ РАУНД
@@ -146,7 +174,6 @@ func _check_combat_trigger() -> void:
 	
 	await get_tree().create_timer(0.5).timeout
 	_reset_enemy_selection()
-	discard.is_turn_taken = false
 	is_acting = false
 
 
@@ -173,6 +200,7 @@ func _input(event: InputEvent) -> void:
 	if is_acting: return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		await get_tree().process_frame
+		if is_acting: return
 		
 		var is_card_selected: bool = false
 		if active_card and Rect2(Vector2.ZERO, active_card.size).has_point(active_card.get_local_mouse_position()):
@@ -269,14 +297,16 @@ func _reset_discard_selection():
 
 
 func _on_victory() -> void:
+	is_acting = true
+	_reset_selection()
 	DataManager.current_player_experience = player.experience
 	DataManager.current_player_HP = player.health
 	
 	# Если игрок получил 1 или несколько уровней в этом бою — показываем окно за каждый уровень!
-	while DataManager.pending_level_ups > 0:
-		var popup: LevelUpPopup = load(FilePath.LEVEL_UP_POPUP).instantiate()
-		popup_layer.add_child(popup)
-		await popup.choice_made
+	#while DataManager.pending_level_ups > 0:
+		#var popup: LevelUpPopup = load(FilePath.LEVEL_UP_POPUP).instantiate()
+		#popup_layer.add_child(popup)
+		#await popup.choice_made
 		
 	# После того как все награды за уровни выбраны — открываем обычное окно победы
 	var victory_screen = load(FilePath.VICTORY_SCENE).instantiate()
@@ -284,6 +314,8 @@ func _on_victory() -> void:
 
 
 func _on_defeat():
+	is_acting = true
+	_reset_selection()
 	MusicManager.fade_out_and_stop(1.0)
 	show_result_popup(FilePath.DEFEAT_SCENE)
 
@@ -293,27 +325,52 @@ func show_result_popup(scene_path: String):
 	# Никакой анимации здесь! Вся анимация в victory.gd
 
 func _wait_for_animations() -> void:
-	player.play_attack_sound()
-	if active_card.card_tween and active_card.card_tween.is_running():
+	if active_card and active_card.card_tween and active_card.card_tween.is_running():
 		await active_card.card_tween.finished
-	if active_enemy.scale_tween and active_enemy.scale_tween.is_running():
+	if active_enemy and active_enemy.scale_tween and active_enemy.scale_tween.is_running():
 		await active_enemy.scale_tween.finished
 
 func _check_battle_end() -> bool:
-	if !active_enemy.is_alive or active_enemy.health < 1:
+	# 1. Сначала проверяем гибель игрока
+	if player.health <= 0:
+		_on_defeat()
+		return true
+		
+	# 2. Проверяем гибель цели
+	if not active_enemy.is_alive or active_enemy.health < 1:
 		living_enemies -= 1
 		
-		# Вызываем хук убийства для всех артефактов (например, для Кристалла вампиризма)
+		# Активируем артефакты на убийство (например, вампиризм)
 		for art in DataManager.player_artifacts:
 			art.on_enemy_killed(player, active_enemy)
+			
+		# Если убийство этого врага дало игроку 1 или несколько уровней — 
+		# ставим бой на паузу и показываем окно выбора артефакта ПРЯМО СЕЙЧАС!
+		if DataManager.pending_level_ups > 0:
+			await _show_pending_level_ups()
 			
 		if living_enemies <= 0:
 			_on_victory()
 			return true
-	if player.health <= 0:
-		_on_defeat()
-		return true
+			
 	return false
+
+## Показывает окна выбора артефактов за все накопленные уровни прямо посреди боя
+## и сразу обновляет статы карт в руке игрока.
+func _show_pending_level_ups() -> void:
+	# Даем игроку 0.4 сек насладиться анимацией смерти врага, прежде чем выскочит окно
+	await get_tree().create_timer(0.4).timeout
+	
+	while DataManager.pending_level_ups > 0:
+		var popup: LevelUpPopup = load(FilePath.LEVEL_UP_POPUP).instantiate()
+		popup_layer.add_child(popup)
+		await popup.choice_made
+		
+	# Сразу после выбора артефакта обновляем цифры и бонусы на картах в руке!
+	var card_manager = player.get_node_or_null("CardManager")
+	if card_manager:
+		card_manager.refresh_hand_cards(turn % 2 == 0)
+
 
 func _advance_turn_if_all_acted() -> void:
 	# Проверяем, остались ли живые враги, которые еще не походили в этот раунд
@@ -323,11 +380,56 @@ func _advance_turn_if_all_acted() -> void:
 			
 	# Если все походили — переключаем фазу (Атака <-> Защита)
 	turn += 1
+	
+	active_curse_debuff = pending_curse_debuff
+	pending_curse_debuff = 0.0
+	
+	for enemy in enemies:
+		enemy.is_turn_taken = !enemy.is_alive
+		if enemy.is_alive:
+			enemy.clear_curse(turn) # Снимаем проклятие прошлого хода и возвращаем цвет
+			var step = enemy.move_set[turn % enemy.move_set.size()]
+			enemy.update_turn_data(step, turn)
+	
+	var card_manager = player.card_manager
+	if card_manager:
+		card_manager.refresh_hand_cards(turn % 2 == 0, active_curse_debuff)
+		
 	for enemy in enemies:
 		enemy.is_turn_taken = !enemy.is_alive # Мертвые пропускают ход автоматически
 		if enemy.is_alive:
 			var step = enemy.move_set[turn % enemy.move_set.size()]
 			enemy.update_turn_data(step, turn)
+	
+	discard.is_turn_taken = false
+
+## Показывает атмосферное текстовое предупреждение при использовании проклятия.
+func _show_curse_warning(message: String) -> void:
+	var warning_label := Label.new()
+	warning_label.text = message
+	warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	warning_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	# Оформление: фиолетовый текст с черной обводкой
+	warning_label.add_theme_color_override("font_color", Color("#d57aff"))
+	warning_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	warning_label.add_theme_constant_override("outline_size", 4)
+	warning_label.add_theme_font_size_override("font_size", 16)
+	
+	popup_layer.add_child(warning_label)
+	warning_label.size = Vector2(get_viewport_rect().size.x, 30)
+	warning_label.position = Vector2(0, get_viewport_rect().size.y * 0.42)
+	warning_label.modulate.a = 0.0
+	
+	var tween = create_tween().set_parallel(true)
+	tween.tween_property(warning_label, "modulate:a", 1.0, 0.25)
+	tween.tween_property(warning_label, "position:y", warning_label.position.y - 28.0, 1.4)\
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(warning_label, "modulate:a", 0.0, 0.4)
+	
+	await tween.finished
+	warning_label.queue_free()
+
 
 ## Плавно скрывает интерфейс, приближает камеру к дверному проходу и запускает переход на следующую сцену.
 ## [param next_scene_path]: путь к следующей сцене (по умолчанию карта или следующий бой).

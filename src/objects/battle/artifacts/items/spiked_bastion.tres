@@ -6,6 +6,6 @@
 script = ExtResource("1_sskjf")
 thorns_damage = 4
 id = "spiked_bastion"
-title = "Spiked Bastion"
+title = "Шипастый бастион"
 description = "4 ответного урона при полном блоке (0 урона)"
 metadata/_custom_type_script = "uid://cc8x77ka6gyqs"

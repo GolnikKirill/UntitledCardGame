@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=2 format=3 uid="uid://cjq8qbv0mhv6d"]
+
+[ext_resource type="Script" uid="uid://daprvq8w6q0ak" path="res://src/objects/battle/artifacts/artifact_stat_boost.gd" id="1_nrri3"]
+
+[resource]
+script = ExtResource("1_nrri3")
+flat_attack_bonus = 2.0
+attack_multiplier = 1.0
+flat_defense_bonus = 2.0
+defense_multiplier = 1.0
+restrict_to_element = false
+target_element = 1
+id = "flower"
+title = "Цветок"
+description = "+2 к атаке и защите стихией растений"
+metadata/_custom_type_script = "uid://daprvq8w6q0ak"

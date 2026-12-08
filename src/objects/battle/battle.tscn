@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://c7m7qj8ed2rrj"]
+[gd_scene load_steps=13 format=3 uid="uid://c7m7qj8ed2rrj"]
 
 [ext_resource type="Script" uid="uid://dxr87e6syln2" path="res://src/objects/battle/battle.gd" id="1_h57ps"]
 [ext_resource type="AudioStream" uid="uid://bx3bldolmhlky" path="res://src/sounds/music/combat.mp3" id="2_hqk2i"]
@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://c2lecurou7t8d" path="res://src/objects/battle/player/player.tscn" id="3_l7xc3"]
 [ext_resource type="Texture2D" uid="uid://cadhbv2ab7257" path="res://src/sprites/UI/backpack.png" id="4_5mwhi"]
 [ext_resource type="Script" uid="uid://cfxrq7xyw3nfo" path="res://src/objects/battle/camera_2d.gd" id="4_l7xc3"]
-[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="5_2sara"]
+[ext_resource type="Texture2D" uid="uid://3b4pkxxogruo" path="res://src/sprites/UI/items/menu_icon.png" id="5_h1s8h"]
+[ext_resource type="Script" uid="uid://crvelsqxon2cm" path="res://src/objects/menu_button.gd" id="6_5mwhi"]
 [ext_resource type="PackedScene" uid="uid://bpl3hrexiqc8i" path="res://src/objects/battle/discard.tscn" id="7_1sua1"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ntl3k"]
@@ -55,19 +56,15 @@ offset = Vector2(180, 320)
 position = Vector2(180, 320)
 texture = ExtResource("4_5mwhi")
 
-[node name="MenuButton" type="MenuButton" parent="."]
-texture_filter = 1
+[node name="MenuButton" type="Button" parent="."]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 120.0
-offset_bottom = 59.0
-theme_override_fonts/font = ExtResource("5_2sara")
-theme_override_font_sizes/font_size = 40
-text = "МЕНЮ"
-item_count = 1
-popup/item_0/text = "Выйти из боя"
-popup/item_0/id = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 87.0
+offset_bottom = 87.0
+icon = ExtResource("5_h1s8h")
+flat = true
+script = ExtResource("6_5mwhi")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 position = Vector2(180, 320)

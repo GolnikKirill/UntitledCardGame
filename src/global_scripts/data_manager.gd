@@ -5,6 +5,7 @@ var is_game_initialized: bool = false
 var active_deck_data: Array = []
 var collection_data: Array = []
 var current_player_experience:int=0
+var current_player_level:int=1
 var default_player_exp_bar_size_x:float
 var current_player_HP:float
 var player_artifacts: Array[ArtifactBase]=[]
@@ -35,6 +36,8 @@ var pending_level_ups: int = 0 # Сколько раз нужно показат
 
 # Пул всех доступных артефактов/трейтов (подгружаются автоматически из папки)
 var all_artifacts_pool: Array[ArtifactBase] = []
+var _inventory_overlay: UniversalInventory = null
+var _pause_menu_overlay: PauseMenu = null
 
 func _ready() -> void:
 	_load_artifacts_pool("res://src/objects/battle/artifacts/items/")
@@ -52,6 +55,7 @@ func _load_artifacts_pool(folder_path: String) -> void:
 					all_artifacts_pool.append(res)
 			file_name = dir.get_next()
 		dir.list_dir_end()
+
 
 # Возвращает до 3 случайных уникальных артефактов, которых еще нет у игрока
 func get_random_artifact_choices(count: int = 3) -> Array[ArtifactBase]:
@@ -134,6 +138,37 @@ func reset_run() -> void:
 	visited_chests.clear()
 	visited_forges.clear()
 	total_upgrade_charges = 0
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Открытие/закрытие по клавише Esc на ПК или кнопке "Назад" на смартфоне
+	if event.is_action_pressed("ui_cancel"):
+		if _inventory_overlay and is_instance_valid(_inventory_overlay):
+			toggle_inventory()
+		else:
+			toggle_pause_menu()
+
+func toggle_inventory() -> void:
+	if _inventory_overlay and is_instance_valid(_inventory_overlay):
+		_inventory_overlay.queue_free()
+		_inventory_overlay = null
+		return
+		
+	_inventory_overlay = load(FilePath.UNIVERSAL_INVENTORY).instantiate()
+	get_tree().root.add_child(_inventory_overlay)
+
+func toggle_pause_menu() -> void:
+	if _pause_menu_overlay and is_instance_valid(_pause_menu_overlay):
+		close_pause_menu()
+		return
+
+	_pause_menu_overlay = load(FilePath.PAUSE_MENU).instantiate()
+	get_tree().root.add_child(_pause_menu_overlay)
+
+func close_pause_menu() -> void:
+	get_tree().paused = false
+	if _pause_menu_overlay and is_instance_valid(_pause_menu_overlay):
+		_pause_menu_overlay.queue_free()
+		_pause_menu_overlay = null
 
 func open_settings():
 	var options_scene = load(FilePath.OPTIONS_SCENE).instantiate()

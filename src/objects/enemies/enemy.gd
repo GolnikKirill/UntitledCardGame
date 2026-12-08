@@ -84,6 +84,8 @@ const DAMAGE_NUMBER_SCENE = preload(FilePath.DAMAGE_NUMBER)
 
 var default_HP_bar_size_x: float = 0.0
 var is_alive: bool = true
+var is_cursed: bool = false
+var current_curse_amount: float = 0.0
 var move_set: Array[Attack]
 
 func _ready() -> void:
@@ -130,6 +132,46 @@ func take_damage(damage: float, is_crit: bool = false) -> void:
 		if parry_player:
 			parry_player.play()
 
+# Накладывает проклятие на врага на текущий ход.
+func apply_curse(amount: float, current_turn: int) -> void:
+	is_cursed = true
+	current_curse_amount += amount
+	
+	# Снижаем силу каждого шага в паттерне врага (не ниже 0)
+	for step in move_set:
+		step.damage = max(0.0, step.damage - amount)
+		
+	var current_step = move_set[current_turn % move_set.size()]
+	update_turn_data(current_step, current_turn)
+	if power_rect:
+		power_rect.add_theme_color_override("font_color", Color("#c85aff"))
+		
+	_spawn_popup_number(roundi(amount), Color("#c85aff"), false)
+	if damage_tween and damage_tween.is_running():
+		damage_tween.kill()
+	damage_tween = create_tween()
+	enemy_rect.modulate = Color(1.4, 0.4, 2.2, 1.0)
+	damage_tween.tween_property(enemy_rect, "modulate", Color.WHITE, 0.3)
+
+
+## Снимает эффект проклятия с врага в конце раунда и возвращает обычный цвет цифры.
+func clear_curse(current_turn: int) -> void:
+	if not is_cursed:
+		return
+		
+	# Возвращаем исходную силу всем действиям врага
+	for step in move_set:
+		step.damage += current_curse_amount
+		
+	is_cursed = false
+	current_curse_amount = 0.0
+	
+	if power_rect:
+		power_rect.remove_theme_color_override("font_color") # Возвращаем стандартный белый цвет
+		
+	if is_alive:
+		var current_step = move_set[current_turn % move_set.size()]
+		update_turn_data(current_step, current_turn)
 
 func death() -> void:
 	is_alive = false

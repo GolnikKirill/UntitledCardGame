@@ -29,8 +29,8 @@ FilePath="*res://src/global_scripts/tools/file_paths.gd"
 
 window/size/viewport_width=360
 window/size/viewport_height=640
-window/size/window_width_override=720
-window/size/window_height_override=1280
+window/size/window_width_override=540
+window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 
 [input_devices]

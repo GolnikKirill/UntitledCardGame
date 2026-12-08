@@ -57,6 +57,10 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
 
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice"]
+layout_mode = 2
+color = Color(0, 0, 0, 0.326)
+
 [node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -107,6 +111,10 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
 
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice2"]
+layout_mode = 2
+color = Color(0, 0, 0, 0.326)
+
 [node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice2"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -156,6 +164,10 @@ custom_minimum_size = Vector2(140, 100)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_myqlh")
+
+[node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice3"]
+layout_mode = 2
+color = Color(0, 0, 0, 0.326)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ChoicesContainer/Choice3"]
 layout_mode = 2

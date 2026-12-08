@@ -20,7 +20,7 @@ func _on_delete_pressed():
 
 func _on_inv_pressed():
 	print("Переход в колоду")
-	get_tree().change_scene_to_file(FilePath.INVENTORY)
+	DataManager.toggle_inventory()
 
 func _on_exit_pressed():
 	print("Выход на карту")

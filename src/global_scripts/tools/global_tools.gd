@@ -35,7 +35,7 @@ func check_element_multiplier(attacker_element: ElementType, defender_element: E
 	if ADVANTAGES.get(attacker_element) == defender_element:
 		return 1.5
 	elif DISADVANTAGES.get(attacker_element) == defender_element:
-		return 0.75
+		return 0.7
 	return 1.0
 
 

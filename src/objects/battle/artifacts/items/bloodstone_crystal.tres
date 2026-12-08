@@ -6,6 +6,6 @@
 script = ExtResource("1_b7yf0")
 heal_on_kill = 4.0
 id = "bloodstone_crystal"
-title = "Bloodstone Crystal"
+title = "Кровавый кристалл"
 description = "+4 ХП за каждого убитого врага"
 metadata/_custom_type_script = "uid://dqxd86asth0ik"

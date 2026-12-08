@@ -12,6 +12,9 @@ var player: Player
 
 var card_width: float
 
+var current_is_attack_phase: bool = true
+var current_debuff: float = 0.0
+
 func _ready() -> void:
 	CardGlobalTools.card_is_used.connect(_on_card_used)
 	player=get_parent()
@@ -28,10 +31,14 @@ func _ready() -> void:
 	for data in DataManager.active_deck_data:
 		var new_card = card_scene.instantiate()
 		new_card.element = data["element"]
-		new_card.power = data["power"]*player.attack_multiplyer
+		if new_card.element == GlobalTools.ElementType.Life:
+			new_card.power = data["power"]
+		else:
+			new_card.power = roundi(data["power"] * player.attack_multiplyer)
 		add_child(new_card)
 		new_card.hide()
 		deck.append(new_card)
+
 
 	move_random_cards_from_deck()
 
@@ -68,6 +75,15 @@ func update_hand_ui():
 		hand[i].card_tween.tween_property(hand[i],"position",Vector2(card_x,card_y),0.2)
 		hand[i].start_y=card_y
 		#hand[i].position = Vector2(card_x, card_y)
+	refresh_hand_cards(current_is_attack_phase)
+
+## Обновляет отображаемые числа и бонусы на всех картах в руке под текущую фазу (Атака / Защита).
+func refresh_hand_cards(is_attack_phase: bool = current_is_attack_phase, debuff: float = current_debuff) -> void:
+	current_is_attack_phase = is_attack_phase
+	current_debuff = debuff
+	for card in hand:
+		if is_instance_valid(card):
+			card.update_modified_power(current_is_attack_phase, current_debuff)
 
 
 func move_random_cards_from_deck() -> void:
