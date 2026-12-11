@@ -103,6 +103,7 @@ script = ExtResource("4_l7xc3")
 layer = 10
 
 [node name="killall" type="Button" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 128.0
 offset_top = 24.0
