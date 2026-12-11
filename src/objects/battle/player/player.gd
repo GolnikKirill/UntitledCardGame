@@ -2,8 +2,6 @@
 class_name Player
 extends Control
 
-const LEVEL_HP_MULTIPLYER: float = 1.11
-const LEVEL_ATK_MULTIPLYER: float = 1.06
 const DAMAGE_NUMBER_SCENE = preload(FilePath.DAMAGE_NUMBER)
 
 @onready var stat_bar: PlayerStatisticBar = $PlayerStatisticBar
@@ -19,7 +17,7 @@ const DAMAGE_NUMBER_SCENE = preload(FilePath.DAMAGE_NUMBER)
 var is_initializing: bool = true
 var flash_tween: Tween
 
-var base_health: float = 15.0
+var base_health: float = BalanceConfig.PLAYER_BASE_HP
 var experience_till_next_level: Array[int] = [10,]
 
 var level: int = 1:
@@ -30,8 +28,10 @@ var level: int = 1:
 				lvl_up_player.play()
 		level = value
 		var result_multiply = level - 1
-		max_health = base_health * pow(LEVEL_HP_MULTIPLYER, result_multiply)
-		attack_multiplyer = pow(LEVEL_ATK_MULTIPLYER, result_multiply)
+		max_health = base_health * pow(BalanceConfig.PLAYER_HP_PER_LVL_MULT,
+		 result_multiply)
+		attack_multiplyer = pow(BalanceConfig.PLAYER_ATK_PER_LVL_MULT, 
+		result_multiply)
 		DataManager.current_player_level=level
 
 var attack_multiplyer: float = 1.0
@@ -58,7 +58,7 @@ func _ready() -> void:
 	
 	for i in range(1,100):
 		var last_exp:int=experience_till_next_level[i-1]
-		experience_till_next_level.append(last_exp+10*(i+1))
+		experience_till_next_level.append(last_exp+2*(i+1))
 		print(experience_till_next_level[i])
 	
 	CardGlobalTools.enemy_died.connect(_on_enemy_death)
@@ -118,7 +118,7 @@ func _check_level_up() -> void:
 		experience -= experience_till_next_level[level - 1]
 		level += 1
 		# При повышении уровня слегка подлечиваем игрока (на 20% от макс. ХП)
-		heal(max_health * 0.2)
+		heal(max_health * BalanceConfig.PLAYER_LEVELUP_HEAL_RATIO)
 
 
 func _update_health_ui(instant: bool = false) -> void:

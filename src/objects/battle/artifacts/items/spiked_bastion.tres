@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ArtifactSpikedBastion" load_steps=2 format=3 uid="uid://okvjnp5yupfv"]
+[gd_resource type="Resource" script_class="ArtifactSpikedBastion" load_steps=3 format=3 uid="uid://okvjnp5yupfv"]
 
+[ext_resource type="Texture2D" uid="uid://c8k4de354u72b" path="res://src/sprites/artifacts/spiked_bastion.png" id="1_ftw5a"]
 [ext_resource type="Script" uid="uid://cc8x77ka6gyqs" path="res://src/objects/battle/artifacts/items/scripts/arifact_spiked_bastion.gd" id="1_sskjf"]
 
 [resource]
@@ -7,5 +8,6 @@ script = ExtResource("1_sskjf")
 thorns_damage = 4
 id = "spiked_bastion"
 title = "Шипастый бастион"
+icon = ExtResource("1_ftw5a")
 description = "4 ответного урона при полном блоке (0 урона)"
 metadata/_custom_type_script = "uid://cc8x77ka6gyqs"

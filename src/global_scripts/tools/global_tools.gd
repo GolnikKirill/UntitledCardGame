@@ -33,9 +33,9 @@ const DISADVANTAGES: Dictionary = {
 ## Возвращает [code]1.5[/code] при преимуществе, [code]0.75[/code] при слабости или [code]1.0[/code] для нейтрального взаимодействия.
 func check_element_multiplier(attacker_element: ElementType, defender_element: ElementType) -> float:
 	if ADVANTAGES.get(attacker_element) == defender_element:
-		return 1.5
+		return BalanceConfig.ELEMENT_STRONG_MULT
 	elif DISADVANTAGES.get(attacker_element) == defender_element:
-		return 0.7
+		return BalanceConfig.ELEMENT_WEAK_MULT
 	return 1.0
 
 

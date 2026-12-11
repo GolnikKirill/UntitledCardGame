@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=2 format=3 uid="uid://ckhml7bvjutkj"]
+[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=3 format=3 uid="uid://ckhml7bvjutkj"]
 
 [ext_resource type="Script" uid="uid://daprvq8w6q0ak" path="res://src/objects/battle/artifacts/artifact_stat_boost.gd" id="1_bhogw"]
+[ext_resource type="Texture2D" uid="uid://c8lyk5bak6wkm" path="res://src/sprites/artifacts/runic_totem.png" id="1_hbi1v"]
 
 [resource]
 script = ExtResource("1_bhogw")
@@ -12,5 +13,6 @@ restrict_to_element = false
 target_element = 1
 id = "runic_totem"
 title = "Рунический тотем"
+icon = ExtResource("1_hbi1v")
 description = "*1.12 к атаке и защите всех карт"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

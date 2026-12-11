@@ -28,9 +28,11 @@ static func calculate(
 		ctx.defense_value = defender_action.damage
 	else:
 		ctx.attack_value = attacker_action.damage * mult
-		# Если игрок защищается нейтральной стихией (mult == 1.0), блок снижается на 20% (0.8x)
-		var def_mult: float = 0.8 if is_equal_approx(mult, 1.0) else 1.0
+		var def_mult: float = BalanceConfig.NEUTRAL_DEFENSE_MULT if is_equal_approx(mult, 1.0) else 1.0
+		# Дебафф Игры+: за каждый пройденный круг блок игрока снижается еще на 5%
+		def_mult = max(0.4, def_mult - (0.05 * DataManager.ng_plus_cycle))
 		ctx.defense_value = max(0.0, (defender_action.damage * def_mult) - player_debuff)
+
 
 		
 	for artifact in artifacts:

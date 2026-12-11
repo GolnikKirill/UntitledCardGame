@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 
 @onready var panel = $VBoxContainer
 @onready var close_button = $BackButton

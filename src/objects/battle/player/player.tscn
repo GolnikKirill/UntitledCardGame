@@ -41,14 +41,18 @@ offset_bottom = 40.0
 
 [node name="HealPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_y5j8n")
+bus = &"SFX"
 
 [node name="HitPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_b3xfn")
+bus = &"SFX"
 
 [node name="ParryPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_ymq4o")
+bus = &"SFX"
 
 [node name="LevelUpPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0

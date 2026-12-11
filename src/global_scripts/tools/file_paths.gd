@@ -62,6 +62,9 @@ const UNIVERSAL_INVENTORY: String ="res://src/objects/universal_inventory.tscn"
 ## Мобильное меню паузы
 const PAUSE_MENU: String ="res://src/objects/pause_menu.tscn"
 
+const RUN_COMPLETE_SCENE: String = "res://src/objects/battle/run_complete.tscn" # укажите ваш путь
+
+
 
 # --- ГЛОБАЛЬНЫЕ СЦЕНЫ И ЭФФЕКТЫ (src/global_scripts/) ---
 

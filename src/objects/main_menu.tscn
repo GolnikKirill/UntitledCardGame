@@ -1,9 +1,29 @@
-[gd_scene load_steps=5 format=3 uid="uid://qonw4p1wahyy"]
+[gd_scene load_steps=13 format=3 uid="uid://qonw4p1wahyy"]
 
 [ext_resource type="Script" uid="uid://ck15nl5fm38n4" path="res://src/objects/main_menu.gd" id="1_bcp2o"]
 [ext_resource type="AudioStream" uid="uid://bfl5o0sogq6s1" path="res://src/sounds/music/mainmenu.ogg" id="2_02uk5"]
 [ext_resource type="Texture2D" uid="uid://dt3o4umnhhae6" path="res://src/sprites/UI/cage_main_menu.png" id="2_qfxee"]
 [ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="3_02uk5"]
+[ext_resource type="FontFile" uid="uid://diwq6dutpjnik" path="res://src/fonts/EpilepsySansBold.ttf" id="5_fx7kn"]
+[ext_resource type="AudioStream" uid="uid://baeekrevsuud8" path="res://src/sounds/UI/cage_getting_down.mp3" id="5_l0oxy"]
+[ext_resource type="AudioStream" uid="uid://4cuhp81lgjuq" path="res://src/sounds/UI/cage_fall.mp3" id="6_ya18m"]
+[ext_resource type="AudioStream" uid="uid://dr7j87c8f5wdv" path="res://src/sounds/sfx/cave_wind.mp3" id="7_d575b"]
+
+[sub_resource type="Curve" id="Curve_02uk5"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.229437, 1), 0.0, 0.0, 0, 0, Vector2(0.588745, 1), 0.0, 0.0, 0, 0, Vector2(0.753247, 0.494382), 0.0, 0.0, 0, 0, Vector2(1, 0.0337079), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_l0oxy"]
+colors = PackedColorArray(1, 1, 1, 1, 0.517, 0.517, 0.517, 0.7)
+
+[sub_resource type="FontVariation" id="FontVariation_hx7se"]
+base_font = ExtResource("3_02uk5")
+spacing_glyph = 29
+
+[sub_resource type="LabelSettings" id="LabelSettings_jmv0j"]
+font = SubResource("FontVariation_hx7se")
+font_size = 40
+font_color = Color(0.517184, 0.517184, 0.517184, 1)
 
 [node name="MainMenu" type="Control"]
 texture_filter = 1
@@ -23,10 +43,6 @@ layout_mode = 0
 offset_right = 363.0
 offset_bottom = 639.0
 color = Color(0, 0, 0, 1)
-
-[node name="CageMainMenu" type="Sprite2D" parent="."]
-position = Vector2(168, 186)
-texture = ExtResource("2_qfxee")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -65,3 +81,71 @@ theme_override_fonts/font = ExtResource("3_02uk5")
 theme_override_font_sizes/font_size = 30
 text = "Выйти"
 flat = true
+
+[node name="AbyssDust" type="CPUParticles2D" parent="."]
+position = Vector2(180, 660)
+amount = 25
+lifetime = 3.0
+preprocess = 2.5
+lifetime_randomness = 0.15
+emission_shape = 3
+emission_rect_extents = Vector2(180, 10)
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 140.0
+initial_velocity_max = 260.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_02uk5")
+color = Color(0.55, 0.45, 0.65, 0.45)
+color_ramp = SubResource("Gradient_l0oxy")
+
+[node name="CageMainMenu" type="Sprite2D" parent="."]
+position = Vector2(133.605, 0)
+texture = ExtResource("2_qfxee")
+offset = Vector2(0, 186)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 33.0
+offset_right = 349.0
+offset_bottom = 229.0
+theme_override_fonts/font = ExtResource("5_fx7kn")
+theme_override_font_sizes/font_size = 31
+text = "SEVEN
+LAYERS 
+DOWN"
+label_settings = SubResource("LabelSettings_jmv0j")
+horizontal_alignment = 2
+vertical_alignment = 3
+autowrap_mode = 3
+
+[node name="LampParticles" type="CPUParticles2D" parent="."]
+position = Vector2(215, 350)
+amount = 2
+lifetime = 5.0
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, 50)
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+angle_min = 90.0
+angle_max = 180.0
+color = Color(0.882353, 0.752941, 0.662745, 1)
+
+[node name="CageGettingDownSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_l0oxy")
+volume_db = -15.0
+bus = &"Ambient"
+parameters/looping = true
+
+[node name="CageBreaking" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ya18m")
+bus = &"SFX"
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_d575b")
+bus = &"Ambient"
+parameters/looping = true

@@ -9,7 +9,7 @@ func _init_move_set() -> void:
 		Attack.new(resulting_power*1.4, GlobalTools.ElementType.Water),
 		Attack.new(resulting_power*0.6, GlobalTools.ElementType.Plant)
 	]
-	experience=25
+
 	if move_set.size() > 0:
 		update_turn_data(move_set[0], 0)
 	

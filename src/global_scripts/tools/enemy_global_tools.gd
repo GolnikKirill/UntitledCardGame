@@ -8,10 +8,10 @@ extends Node
 signal enemy_picked(this_enemy: Enemy)
 
 ## Множитель увеличения максимального здоровья врага за каждый уровень выше 1-го (+20%).
-const ENEMY_HP_MULTIPLYER: float = 1.2
+const ENEMY_HP_MULTIPLYER: float = BalanceConfig.ENEMY_HP_PER_LVL_MULT
 
 ## Множитель увеличения базовой силы атаки/защиты врага за каждый уровень выше 1-го (+10%).
-const ENEMY_ATK_MULTIPLYER: float = 1.1
+const ENEMY_ATK_MULTIPLYER: float = BalanceConfig.ENEMY_ATK_PER_LVL_MULT
 
 ## Список директорий со сценами врагов для разных уровней сложности.
 var enemy_folders: Array[String] = [

@@ -124,7 +124,8 @@ func _check_combat_trigger() -> void:
 		active_enemy.apply_curse(curse_power, turn)
 		
 		# Игрок получит 50% - 100% от силы проклятия в СЛЕДУЮЩЕМ раунде
-		var backlash: float = roundf(curse_power * randf_range(0.5, 1.0))
+		var backlash: float = roundf(curse_power * 
+		randf_range(BalanceConfig.CURSE_BACKLASH_MIN, BalanceConfig.CURSE_BACKLASH_MAX))
 		pending_curse_debuff += backlash
 		
 		_show_curse_warning("У этого будут последствия...")
@@ -299,18 +300,19 @@ func _reset_discard_selection():
 func _on_victory() -> void:
 	is_acting = true
 	_reset_selection()
+	
 	DataManager.current_player_experience = player.experience
 	DataManager.current_player_HP = player.health
+	DataManager.current_player_level = player.level
 	
-	# Если игрок получил 1 или несколько уровней в этом бою — показываем окно за каждый уровень!
-	#while DataManager.pending_level_ups > 0:
-		#var popup: LevelUpPopup = load(FilePath.LEVEL_UP_POPUP).instantiate()
-		#popup_layer.add_child(popup)
-		#await popup.choice_made
-		
-	# После того как все награды за уровни выбраны — открываем обычное окно победы
-	var victory_screen = load(FilePath.VICTORY_SCENE).instantiate()
+	# Открываем следующую комнату на игровой карте (сундук, кузницу или бой)!
+	DataManager.complete_battle(DataManager.current_room_number)
+	
+	# Если побежден финальный босс (11 комната) — открываем экран завершения забега с выбором Игры+
+	var scene_path: String = FilePath.RUN_COMPLETE_SCENE if DataManager.current_room_number >= 11 else FilePath.VICTORY_SCENE
+	var victory_screen = load(scene_path).instantiate()
 	popup_layer.add_child(victory_screen)
+
 
 
 func _on_defeat():
@@ -336,23 +338,32 @@ func _check_battle_end() -> bool:
 		_on_defeat()
 		return true
 		
-	# 2. Проверяем гибель цели
-	if not active_enemy.is_alive or active_enemy.health < 1:
-		living_enemies -= 1
+	# 2. Считаем живых врагов по всему массиву и проверяем, не умер ли кто-то только что
+	var alive_count: int = 0
+	for enemy in enemies:
+		if not is_instance_valid(enemy):
+			continue
+			
+		if enemy.is_alive and enemy.health >= 1:
+			alive_count += 1
+		else:
+			# Если враг мертв, но мы еще не начислили за него награды от артефактов
+			if not enemy.has_meta("death_processed"):
+				enemy.set_meta("death_processed", true)
+				for art in DataManager.player_artifacts:
+					art.on_enemy_killed(player, enemy)
+					
+	living_enemies = alive_count
+	
+	# 3. Если кто-то из убитых врагов дал уровень — показываем окно выбора награды
+	if DataManager.pending_level_ups > 0:
+		await _show_pending_level_ups()
 		
-		# Активируем артефакты на убийство (например, вампиризм)
-		for art in DataManager.player_artifacts:
-			art.on_enemy_killed(player, active_enemy)
-			
-		# Если убийство этого врага дало игроку 1 или несколько уровней — 
-		# ставим бой на паузу и показываем окно выбора артефакта ПРЯМО СЕЙЧАС!
-		if DataManager.pending_level_ups > 0:
-			await _show_pending_level_ups()
-			
-		if living_enemies <= 0:
-			_on_victory()
-			return true
-			
+	# 4. Если живых врагов не осталось — победа!
+	if living_enemies <= 0:
+		_on_victory()
+		return true
+		
 	return false
 
 ## Показывает окна выбора артефактов за все накопленные уровни прямо посреди боя
@@ -465,7 +476,7 @@ func play_door_transition(next_scene_path: String = FilePath.GAME_MAP) -> void:
 		# чтобы зум начался плавно без скачка!
 		camera.global_position = get_viewport_rect().size / 2.0
 		
-		var door_target = Vector2(180.0, 170.0)
+		var door_target = Vector2(180.0, 140.0)
 		var cam_tween = create_tween().set_parallel(true)
 		
 		# Позиция поднимается к двери СРАЗУ (TRANS_OUT), чтобы взгляд не цеплял пол
@@ -482,3 +493,9 @@ func play_door_transition(next_scene_path: String = FilePath.GAME_MAP) -> void:
 		
 	# 3. Запускаем ваш готовый переход SceneTransition (из scene_transition.tscn)
 	SceneTransition.change_scene(next_scene_path)
+
+
+func _on_killall_pressed() -> void:
+	for i in enemies:
+		i.death()
+	_check_battle_end() 

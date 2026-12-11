@@ -1,7 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://54t50hf1ur6n"]
+[gd_scene load_steps=6 format=3 uid="uid://54t50hf1ur6n"]
 
 [ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_0hrjl"]
 [ext_resource type="Script" uid="uid://jqpyq8c13na8" path="res://src/objects/enemies/cave/tier_2/skeleton_mage.gd" id="2_2tlno"]
+[ext_resource type="Texture2D" uid="uid://car4dms2c0my6" path="res://src/sprites/enemies/tier_2/skeleton_mage2.png" id="3_jh7d7"]
+[ext_resource type="Texture2D" uid="uid://7t7oxo3wypef" path="res://src/sprites/elements/Earth.png" id="4_bg5sr"]
+[ext_resource type="AudioStream" uid="uid://btuk1doxwjglw" path="res://src/sounds/sfx/mage_whisper.mp3" id="5_bhk1f"]
 
 [node name="Enemy" instance=ExtResource("1_0hrjl")]
+pivot_offset = Vector2(64, 91.5)
 script = ExtResource("2_2tlno")
+max_health = 75.0
+health = 75.0
+
+[node name="EnemyRect" parent="." index="0"]
+texture = ExtResource("3_jh7d7")
+
+[node name="Power" parent="TurnData/Act" index="0"]
+text = "18"
+
+[node name="Element" parent="TurnData" index="1"]
+texture = ExtResource("4_bg5sr")
+
+[node name="SFX" parent="." index="4"]
+stream = ExtResource("5_bhk1f")
+volume_db = -10.0
+
+[node name="DamageBar" parent="HPBackground" index="0"]
+color = Color(1, 0.835294, 0, 1)
+
+[node name="HPBar" parent="HPBackground" index="1"]
+color = Color(1, 0.133333, 0.133333, 1)
+
+[node name="HP" parent="HPBackground" index="2"]
+text = "75/75"

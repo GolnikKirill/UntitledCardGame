@@ -1,11 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://bhtyanw0pjsqc"]
+[gd_scene load_steps=5 format=3 uid="uid://bhtyanw0pjsqc"]
 
 [ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_abik6"]
 [ext_resource type="Script" uid="uid://dwa6ylketjntj" path="res://src/objects/enemies/cave/tier_2/slime_nymph.gd" id="2_hgdir"]
 [ext_resource type="Texture2D" uid="uid://dpohkki8jg8wf" path="res://src/sprites/enemies/tier_2/slime_nymph.png" id="3_hgdir"]
+[ext_resource type="AudioStream" uid="uid://c38xl0pj6hutf" path="res://src/sounds/sfx/slime.mp3" id="4_gl2m4"]
 
 [node name="Enemy" instance=ExtResource("1_abik6")]
-pivot_offset = Vector2(64, 64)
+pivot_offset = Vector2(64, 91.5)
 script = ExtResource("2_hgdir")
 max_health = 90.0
 health = 90.0
@@ -13,8 +14,18 @@ health = 90.0
 [node name="EnemyRect" parent="." index="0"]
 texture = ExtResource("3_hgdir")
 
-[node name="HP" parent="EnemyRect/HPBackground" index="1"]
-text = "90/90"
-
 [node name="Power" parent="TurnData/Act" index="0"]
-text = "25"
+text = "29"
+
+[node name="SFX" parent="." index="4"]
+stream = ExtResource("4_gl2m4")
+volume_db = -10.0
+
+[node name="DamageBar" parent="HPBackground" index="0"]
+color = Color(1, 0.835294, 0, 1)
+
+[node name="HPBar" parent="HPBackground" index="1"]
+color = Color(1, 0.133333, 0.133333, 1)
+
+[node name="HP" parent="HPBackground" index="2"]
+text = "90/90"

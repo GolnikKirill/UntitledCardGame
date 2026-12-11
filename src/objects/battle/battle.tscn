@@ -101,3 +101,14 @@ script = ExtResource("4_l7xc3")
 
 [node name="PopupLayer" type="CanvasLayer" parent="."]
 layer = 10
+
+[node name="killall" type="Button" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 24.0
+offset_right = 227.0
+offset_bottom = 55.0
+text = "kill them all
+"
+
+[connection signal="pressed" from="killall" to="." method="_on_killall_pressed"]

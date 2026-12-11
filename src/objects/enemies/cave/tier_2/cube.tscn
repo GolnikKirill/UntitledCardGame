@@ -1,12 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://b64p3hm8j5eyb"]
+[gd_scene load_steps=6 format=3 uid="uid://b64p3hm8j5eyb"]
 
 [ext_resource type="PackedScene" uid="uid://bpcfrrtxkyurw" path="res://src/objects/enemies/enemy.tscn" id="1_qgxfl"]
 [ext_resource type="Script" uid="uid://djtus32ht1jnp" path="res://src/objects/enemies/cave/tier_2/cube.gd" id="2_udihi"]
 [ext_resource type="Texture2D" uid="uid://dqco3gucqk70p" path="res://src/sprites/enemies/tier_2/earth_cube.png" id="3_7pfef"]
 [ext_resource type="Texture2D" uid="uid://7t7oxo3wypef" path="res://src/sprites/elements/Earth.png" id="4_ciqaj"]
+[ext_resource type="AudioStream" uid="uid://frssyd2hehm6" path="res://src/sounds/sfx/hum.mp3" id="5_ciqaj"]
 
 [node name="Enemy" instance=ExtResource("1_qgxfl")]
-pivot_offset = Vector2(64, 64)
+pivot_offset = Vector2(64, 91.5)
 script = ExtResource("2_udihi")
 max_health = 115.0
 health = 115.0
@@ -14,11 +15,21 @@ health = 115.0
 [node name="EnemyRect" parent="." index="0"]
 texture = ExtResource("3_7pfef")
 
-[node name="HP" parent="EnemyRect/HPBackground" index="1"]
-text = "115/115"
-
 [node name="Power" parent="TurnData/Act" index="0"]
-text = "19"
+text = "24"
 
 [node name="Element" parent="TurnData" index="1"]
 texture = ExtResource("4_ciqaj")
+
+[node name="SFX" parent="." index="4"]
+stream = ExtResource("5_ciqaj")
+volume_db = -10.0
+
+[node name="DamageBar" parent="HPBackground" index="0"]
+color = Color(1, 0.835294, 0, 1)
+
+[node name="HPBar" parent="HPBackground" index="1"]
+color = Color(1, 0.133333, 0.133333, 1)
+
+[node name="HP" parent="HPBackground" index="2"]
+text = "115/115"

@@ -71,7 +71,7 @@ func _populate_deck() -> void:
 		child.queue_free()
 		
 	# Учитываем текущий уровень игрока (как в CardManager)
-	var lvl_mult: float = pow(Player.LEVEL_ATK_MULTIPLYER, max(0, DataManager.current_player_level - 1))
+	var lvl_mult: float = pow(BalanceConfig.PLAYER_ATK_PER_LVL_MULT, max(0, DataManager.current_player_level - 1))
 	
 	for data in DataManager.active_deck_data:
 		var card: Card = CARD_SCENE.instantiate()

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=2 format=3 uid="uid://bckr2h3nkpguo"]
+[gd_resource type="Resource" script_class="ArtifactStatBoost" load_steps=3 format=3 uid="uid://bckr2h3nkpguo"]
 
 [ext_resource type="Script" uid="uid://daprvq8w6q0ak" path="res://src/objects/battle/artifacts/artifact_stat_boost.gd" id="1_440hr"]
+[ext_resource type="Texture2D" uid="uid://dj5tds5qmm1h0" path="res://src/sprites/artifacts/flask.png" id="1_etx8g"]
 
 [resource]
 script = ExtResource("1_440hr")
@@ -12,5 +13,6 @@ restrict_to_element = true
 target_element = 0
 id = "flask"
 title = "Фляжка"
+icon = ExtResource("1_etx8g")
 description = "+2 к защите и атаки стихией воды"
 metadata/_custom_type_script = "uid://daprvq8w6q0ak"

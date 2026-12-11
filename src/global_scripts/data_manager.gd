@@ -2,6 +2,8 @@ extends Node
 
 var is_game_initialized: bool = false
 
+var ng_plus_cycle: int = 0 # 0 = обычный забег, 1 = Игра+, 2 = Игра++ и т.д.
+
 var active_deck_data: Array = []
 var collection_data: Array = []
 var current_player_experience:int=0
@@ -38,9 +40,23 @@ var pending_level_ups: int = 0 # Сколько раз нужно показат
 var all_artifacts_pool: Array[ArtifactBase] = []
 var _inventory_overlay: UniversalInventory = null
 var _pause_menu_overlay: PauseMenu = null
+var _options_overlay: CanvasLayer = null
 
 func _ready() -> void:
 	_load_artifacts_pool("res://src/objects/battle/artifacts/items/")
+
+## Запускает следующий круг (Игра+) с сохранением колоды, артефактов и уровня,
+## но сбрасывает карту комнат и усиливает дебаффы Бездны.
+func start_next_ng_plus_cycle() -> void:
+	ng_plus_cycle += 1
+	unlocked_level = 1
+	current_room_number = 1
+	saved_map_layout.clear()
+	visited_chests.clear()
+	visited_forges.clear()
+	# Восстанавливаем игроку 50% от его максимального ХП перед новым кругом
+	var max_hp = BalanceConfig.PLAYER_BASE_HP * pow(BalanceConfig.PLAYER_HP_PER_LVL_MULT, current_player_level - 1)
+	current_player_HP = max(current_player_HP, max_hp * 0.5)
 
 func _load_artifacts_pool(folder_path: String) -> void:
 	var dir = DirAccess.open(folder_path)
@@ -91,23 +107,27 @@ func init_starting_cards() -> void:
 	for element in range(4):
 		active_deck_data.append({
 			"element": element,
-			"power": randi_range(20, 23)
+			"power": randi_range(BalanceConfig.START_CARD_WEAK_MIN, 
+			BalanceConfig.START_CARD_WEAK_MAX)
 		})
 		active_deck_data.append({
 			"element": element,
-			"power": randi_range(26, 30)
+			"power": randi_range(BalanceConfig.START_CARD_STRONG_MIN,
+			BalanceConfig.START_CARD_STRONG_MAX)
 		})
 		
 	# 2. Добавляем 1 карту Лечения (Life = 4) с адекватным номиналом под 40 ХП игрока
 	active_deck_data.append({
 		"element": GlobalTools.ElementType.Life,
-		"power": randi_range(2, 4)
+		"power": randi_range(BalanceConfig.START_HEAL_MIN, 
+		BalanceConfig.START_HEAL_MAX)
 	})
 	
 	# 3. Добавляем 1 карту Проклятия (Curse = 5) для тактики против сильных атак боссов
 	active_deck_data.append({
 		"element": GlobalTools.ElementType.Curse,
-		"power": randi_range(8, 12)
+		"power": randi_range(BalanceConfig.START_CURSE_MIN, 
+		BalanceConfig.START_CURSE_MAX)
 	})
 	
 	# Перемешиваем колоду перед стартом
@@ -121,6 +141,8 @@ func reset_run() -> void:
 	collection_data.clear()
 	player_artifacts.clear()
 	
+	ng_plus_cycle = 0
+	
 	battle_tier = 1
 	battle_min_lvl = 1
 	battle_max_lvl = 1
@@ -128,7 +150,7 @@ func reset_run() -> void:
 	battle_max_enemies = 1
 	
 	current_player_experience = 0
-	current_player_HP = 40.0
+	current_player_HP = BalanceConfig.PLAYER_BASE_HP
 	battle_room_number = 1
 	current_room_number = 1
 	unlocked_level = 1
@@ -170,8 +192,15 @@ func close_pause_menu() -> void:
 		_pause_menu_overlay.queue_free()
 		_pause_menu_overlay = null
 
-func open_settings():
-	var options_scene = load(FilePath.OPTIONS_SCENE).instantiate()
-	get_tree().current_scene.add_child(options_scene)
-	if options_scene.has_method("open_settings"):
-		options_scene.open_settings()
+func open_settings() -> void:
+	if _options_overlay and is_instance_valid(_options_overlay):
+		return
+	_options_overlay = load(FilePath.OPTIONS_SCENE).instantiate()
+	get_tree().root.add_child(_options_overlay)
+	if _options_overlay.has_method("open_settings"):
+		_options_overlay.open_settings()
+
+func close_settings() -> void:
+	if _options_overlay and is_instance_valid(_options_overlay):
+		_options_overlay.queue_free()
+	_options_overlay = null

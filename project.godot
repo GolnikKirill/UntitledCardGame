@@ -33,11 +33,17 @@ window/size/window_width_override=540
 window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 
+[gui]
+
+theme/custom="uid://dim4p7d0qpttg"
+theme/custom_font="uid://kfgiwyg0xrwp"
+
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

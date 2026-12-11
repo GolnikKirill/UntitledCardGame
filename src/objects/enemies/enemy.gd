@@ -21,17 +21,25 @@ class_name Enemy
 @onready var parry_player: AudioStreamPlayer = $ParryPlayer
 @onready var sfx_player: AudioStreamPlayer = $SFX
 
+var tier:int=1:
+	set(value):
+		tier=value
+		experience = roundi(10*BalanceConfig.\
+ENEMY_EXP_DROP_PER_LEVEL**level_multiplyer*BalanceConfig.ENEMY_EXP_DROP_PER_TIER**max(0,tier-1))
 
 var level_multiplyer: int = 0
 @export var level: int = 1:
 	set(value):
 		level = value
 		level_multiplyer = max(0, level - 1)
+		experience = roundi(10*BalanceConfig.\
+ENEMY_EXP_DROP_PER_LEVEL**level_multiplyer*BalanceConfig.ENEMY_EXP_DROP_PER_TIER**max(0,tier-1))
 		_recalculate_stats()
 		_update_graphics()
 		update_level()
 
-var experience: int = 10
+var experience: int = roundi(10*BalanceConfig.\
+ENEMY_EXP_DROP_PER_LEVEL**level_multiplyer*BalanceConfig.ENEMY_EXP_DROP_PER_TIER**max(0,tier-1))
 
 var base_health: float = 1.0:
 	set(value):
@@ -109,8 +117,11 @@ func _ready() -> void:
 
 # Единый пересчет характеристик при смене уровня или базовых статов
 func _recalculate_stats() -> void:
-	max_health = base_health * pow(EnemyGlobalTools.ENEMY_HP_MULTIPLYER, level_multiplyer)
-	resulting_power = base_power * pow(EnemyGlobalTools.ENEMY_ATK_MULTIPLYER, level_multiplyer)
+	var ng_hp_mult: float = pow(1.35, DataManager.ng_plus_cycle)
+	var ng_atk_mult: float = pow(1.20, DataManager.ng_plus_cycle)
+	
+	max_health = base_health * pow(BalanceConfig.ENEMY_HP_PER_LVL_MULT, level_multiplyer) * ng_hp_mult
+	resulting_power = base_power * pow(BalanceConfig.ENEMY_ATK_PER_LVL_MULT, level_multiplyer) * ng_atk_mult
 
 func _gui_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint() or is_turn_taken or not is_alive:

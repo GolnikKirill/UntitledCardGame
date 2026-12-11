@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b6miae4vyfwff" path="res://src/sprites/enemies/tier_1/slime.png" id="1_p1d7l"]
 [ext_resource type="Texture2D" uid="uid://vhvsjj0btutv" path="res://src/sprites/type/Shield.png" id="2_tdtqs"]
-[ext_resource type="Texture2D" uid="uid://db7t548apewj4" path="res://src/sprites/elements/water.png" id="3_p1d7l"]
+[ext_resource type="Texture2D" uid="uid://db7t548apewj4" path="res://src/sprites/elements/Water.png" id="3_p1d7l"]
 [ext_resource type="FontFile" uid="uid://cb4c4w0twh2kk" path="res://src/fonts/LowresPixel-Regular.otf" id="3_uo5xy"]
 [ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="4_hexct"]
 [ext_resource type="AudioStream" uid="uid://bwamrdxpwd2ue" path="res://src/sounds/attack/taking_damage.mp3" id="6_m44hc"]
@@ -96,11 +96,14 @@ texture = ExtResource("3_p1d7l")
 
 [node name="DamagePlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_sa6i5")
+bus = &"SFX"
 
 [node name="ParryPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_qchl1")
+bus = &"SFX"
 
 [node name="SFX" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 
 [node name="HPBackground" type="ColorRect" parent="."]
 layout_mode = 0

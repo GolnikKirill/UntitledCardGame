@@ -1,3 +1,5 @@
+#chest_reward
+
 extends Control
 
 @export var chestopen_music: AudioStream

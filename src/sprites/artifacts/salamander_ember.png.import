@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b46v0woc1fdrd"
-path="res://.godot/imported/treasure_chest_highlight.png-9ea3a4b9820602de12a9a2ee8bb83d18.ctex"
+uid="uid://bk4u1gd0pvgse"
+path="res://.godot/imported/salamander_ember.png-44668ea7e72e67198882413abfbd1ec8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/sprites/UI/items/treasure_chest_highlight.png"
-dest_files=["res://.godot/imported/treasure_chest_highlight.png-9ea3a4b9820602de12a9a2ee8bb83d18.ctex"]
+source_file="res://src/sprites/artifacts/salamander_ember.png"
+dest_files=["res://.godot/imported/salamander_ember.png-44668ea7e72e67198882413abfbd1ec8.ctex"]
 
 [params]
 

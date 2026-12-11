@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="uid://w4qyi5wjfow6"]
+
+[ext_resource type="FontFile" uid="uid://diwq6dutpjnik" path="res://src/fonts/EpilepsySansBold.ttf" id="1_8bflo"]
+[ext_resource type="Script" uid="uid://d14f13nii61aj" path="res://src/objects/battle/run_complete.gd" id="1_aqgir"]
+[ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="2_uyesy"]
+
+[node name="RunComplete" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aqgir")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.717893, 0.717985, 0.0128817, 0.813)
+theme_override_fonts/font = ExtResource("1_8bflo")
+theme_override_font_sizes/font_size = 35
+text = "БЕЗДНА ПОКОРЕНА!"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uyesy")
+theme_override_font_sizes/font_size = 22
+text = "Круг Пройден
+Уровень: 5
+Артефактов: 4"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DebuffWarning" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(10.497, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_uyesy")
+theme_override_font_sizes/font_size = 25
+text = "Игра+: враги сильнее, защита в Бездне ослаблена (-5%)"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="NgPlusButton" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uyesy")
+theme_override_font_sizes/font_size = 25
+text = "Начать игру+ (Круг 2)"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_uyesy")
+theme_override_font_sizes/font_size = 25
+text = "Завершить и выйти в меню"

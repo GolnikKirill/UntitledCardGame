@@ -73,6 +73,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 
 [node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice/HBoxContainer/IconRect"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -127,6 +128,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 
 [node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice2/HBoxContainer/IconRect"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -181,6 +183,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 
 [node name="ColorRect" type="ColorRect" parent="ChoicesContainer/Choice3/HBoxContainer/IconRect"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
