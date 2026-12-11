@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dog6ctqsew546"]
+[gd_scene load_steps=6 format=3 uid="uid://bq3w6gj0835xj"]
 
 [ext_resource type="Texture2D" uid="uid://v3dox208geub" path="res://src/sprites/UI/items/BACK_TO_MENU_ICON.png" id="2_ylk57"]
 [ext_resource type="Texture2D" uid="uid://dnok8mr7euotc" path="res://src/sprites/UI/items/LOSS TITILE.png" id="3_8axs6"]

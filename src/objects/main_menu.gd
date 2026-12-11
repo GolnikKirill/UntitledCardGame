@@ -7,6 +7,7 @@ extends Control
 @export var menu_music: AudioStream
 
 func _ready():
+	
 	print("=== Главное меню загружено ===")
 	
 	MusicManager.play_music(menu_music, 1.5)

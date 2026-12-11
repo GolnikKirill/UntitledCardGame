@@ -1,6 +1,9 @@
 extends Control
 
+@export var forge_music: AudioStream
+
 func _ready():
+	MusicManager.play_music(forge_music, 1.0)
 	$AnvilButton.disabled = DataManager.total_upgrade_charges <= 0
 	$ChargesLabel.text = "x%d" % DataManager.total_upgrade_charges
 	$AnvilButton.pressed.connect(_on_anvil_pressed)

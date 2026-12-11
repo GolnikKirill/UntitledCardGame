@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://bywgl8xsxr23y"]
+[gd_scene load_steps=12 format=3 uid="uid://bywgl8xsxr23y"]
 
 [ext_resource type="Script" uid="uid://bx82w54f0l0b1" path="res://src/objects/forge/forge.gd" id="1_v5mgi"]
 [ext_resource type="Texture2D" uid="uid://bt5px5tq1h1fp" path="res://src/sprites/UI/FORGE_LOCATION_background.png" id="2_iifs4"]
+[ext_resource type="AudioStream" uid="uid://csordhhkirbky" path="res://src/sounds/music/forgetrack.ogg" id="2_mbbrf"]
 [ext_resource type="FontFile" uid="uid://kfgiwyg0xrwp" path="res://src/fonts/EpilepsySans.ttf" id="2_x5w8v"]
 [ext_resource type="Texture2D" uid="uid://cetsdhnx0vh75" path="res://src/sprites/UI/items/anvil_icon_highlight.png" id="4_vdfqo"]
 [ext_resource type="Texture2D" uid="uid://bfjy8lgvbp75k" path="res://src/sprites/UI/items/anvil_icon_color.png" id="5_su7am"]
@@ -21,6 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v5mgi")
+forge_music = ExtResource("2_mbbrf")
 
 [node name="ForgeLocationBackground" type="Sprite2D" parent="."]
 position = Vector2(180, 320)

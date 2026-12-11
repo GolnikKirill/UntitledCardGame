@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://bqblida2y7k02"]
+[gd_scene load_steps=10 format=3 uid="uid://bqblida2y7k02"]
 
 [ext_resource type="Script" uid="uid://bkm57gqwwnlm4" path="res://src/objects/battle/ui/victory.gd" id="1_n6toj"]
+[ext_resource type="AudioStream" uid="uid://cxb17n2xyt3wj" path="res://src/sounds/music/win.ogg" id="2_hx5qp"]
 [ext_resource type="Texture2D" uid="uid://dm1jbs26wssfh" path="res://src/sprites/UI/items/WIN_TITLE.png" id="2_od8fe"]
 [ext_resource type="Shader" uid="uid://cmfbpnabxa4tq" path="res://src/objects/blur.gdshader" id="2_ssfcm"]
 [ext_resource type="Texture2D" uid="uid://cj0mjnn2xo23j" path="res://src/sprites/UI/items/SETTINGS_ICON.png" id="3_pt0ka"]
@@ -24,6 +25,7 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_n6toj")
+victory_music = ExtResource("2_hx5qp")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_fubtx")

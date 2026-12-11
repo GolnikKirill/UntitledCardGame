@@ -24,7 +24,7 @@ var is_acting: bool = false
 func _ready() -> void:
 	#menu_button.pressed.connect(DataManager.toggle_pause_menu)
 	DataManager.current_room_number = DataManager.battle_room_number
-	
+
 	player.experience=DataManager.current_player_experience
 	CardGlobalTools.card_picked.connect(_on_card_picked)
 	EnemyGlobalTools.enemy_picked.connect(_on_enemy_picked)

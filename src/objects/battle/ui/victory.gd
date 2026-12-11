@@ -1,11 +1,12 @@
 extends Control
 
+@export var victory_music: AudioStream
 @onready var vbox = $VBoxContainer
 
 var is_clicked: bool = false
 
 func _ready():
-	# Подключаем оставшуюся кнопку
+	MusicManager.play_music(victory_music, 1.0)
 	$VBoxContainer/MenuButton.pressed.connect(_on_map_pressed)
 	$VBoxContainer/ContinueButton.pressed.connect(_on_con_pressed)
 	$VBoxContainer/OptionsButton.pressed.connect(_on_opt_pressed)

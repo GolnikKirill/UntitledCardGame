@@ -1,10 +1,13 @@
 extends Control
 
+@export var chestopen_music: AudioStream
+
 const CARD_SCENE = preload(FilePath.CARD_SCENE)
 var selected_index: int = -1
 var card_taken: bool = false # Флаг, что карту уже забрали
 
 func _ready():
+	MusicManager.play_music(chestopen_music, 1.0)
 	$ConfirmButton.pressed.connect(_on_confirm_pressed)
 	$InventoryButton.pressed.connect(_on_inventory_pressed)
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://c7m7qj8ed2rrj"]
 
 [ext_resource type="Script" uid="uid://dxr87e6syln2" path="res://src/objects/battle/battle.gd" id="1_h57ps"]
-[ext_resource type="AudioStream" uid="uid://bx3bldolmhlky" path="res://src/sounds/music/combat.mp3" id="2_hqk2i"]
+[ext_resource type="AudioStream" uid="uid://hwn5ummyjmuw" path="res://src/sounds/music/battle.ogg" id="2_5mwhi"]
 [ext_resource type="Texture2D" uid="uid://6velgsurktk3" path="res://src/sprites/UI/CAVE_BACKGROUND2.png" id="3_h1s8h"]
 [ext_resource type="PackedScene" uid="uid://c2lecurou7t8d" path="res://src/objects/battle/player/player.tscn" id="3_l7xc3"]
 [ext_resource type="Texture2D" uid="uid://cadhbv2ab7257" path="res://src/sprites/UI/backpack.png" id="4_5mwhi"]
@@ -37,7 +37,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_h57ps")
-combat_music = ExtResource("2_hqk2i")
+combat_music = ExtResource("2_5mwhi")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 0

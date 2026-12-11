@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://bc0ix3qjx4twr"]
+[gd_scene load_steps=6 format=3 uid="uid://bc0ix3qjx4twr"]
 
 [ext_resource type="Script" uid="uid://buyxqkkx7e7gy" path="res://src/objects/treasure/chest.gd" id="1_l5g5n"]
+[ext_resource type="AudioStream" uid="uid://dxpswkq8cw20n" path="res://src/sounds/music/chest.ogg" id="2_0myn3"]
 [ext_resource type="Texture2D" uid="uid://cgvpbgbjohvkl" path="res://src/sprites/UI/treasure_background.png" id="2_x4b8h"]
 [ext_resource type="Texture2D" uid="uid://b46v0woc1fdrd" path="res://src/sprites/UI/items/treasure_chest_highlight.png" id="3_cs4wm"]
 [ext_resource type="Texture2D" uid="uid://dqnnxwy2qlf51" path="res://src/sprites/UI/items/treasure_chest.png" id="4_ohcen"]
@@ -14,6 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l5g5n")
+chest_music = ExtResource("2_0myn3")
 
 [node name="TreasureBackground" type="Sprite2D" parent="."]
 position = Vector2(180, 320)

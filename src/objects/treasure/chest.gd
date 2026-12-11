@@ -1,6 +1,9 @@
 extends Control
 
+@export var chest_music: AudioStream
+
 func _ready():
+	MusicManager.play_music(chest_music, 1.0)
 	$OpenButton.pressed.connect(_on_open_pressed)
 
 func _on_open_pressed():
